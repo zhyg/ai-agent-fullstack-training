@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+raw-logs/
+*.local.jsonl
+.DS_Store
+__pycache__/
+*.pyc
