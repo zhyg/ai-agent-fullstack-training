@@ -54,7 +54,7 @@ python .agents/skills/grading-homework/scripts/save_list.py
 
 ### 处理流程
 
-1. **获取列表**：调用 `scripts/get_homework_user_list.py`（默认 `status=0`，排除已批改的 8）。不指定文章时一次取全部作业，再按文章拆成 `homework/<周次>/homework-list<NN>-pending-<时间戳>.{json,md}`。已有列表不会被修改。作业五、作业六尚无评分标准，只列出不批改。
+1. **获取列表**：调用 `scripts/get_homework_user_list.py`（默认 `status=0`，排除已批改的 8）。不指定文章时一次取全部作业，再按文章拆成 `homework/<周次>/homework-list<NN>-pending-<时间戳>.{json,md}`。已有列表不会被修改。支持的文章与周次以 `save_list.py` 的 `WEEKS` 为准；尚无评分标准的文章只列出不批改。
 2. **独立批改**：每份提交新开一个 orb，克隆学员 Git 仓库，基于学员代码批改；同时最多运行 5 个。
 3. **统一复核**：主线程复核每份评分，保证同类问题在不同学员间扣分一致；必要时要求对应线程修订。
 4. **归档**：运行 `scripts/archive.py` 将结果写入 `homework/<周次>/`。
