@@ -1,0 +1,34 @@
+[
+  {
+    "id": 19625,
+    "article_id": 1025885,
+    "content": "https://github.com/zheng0324jian/ai-agent-tool-runtime",
+    "status": 1,
+    "name": "雷锋剑",
+    "student_no": "G20261786020013"
+  },
+  {
+    "id": 19615,
+    "article_id": 1025885,
+    "content": "https://github.com/Aaronsi/homework_transfer.git\n我想问下按照上面的  作业要求与内容   感觉作业二好像特别简单；就是把要求里面的提示词整理下告诉AI，然后测试用例老师都写好了。是这样吗？我怎么感觉太简单了，简单的反而有些不真实了？是我漏掉了些什么东西吗？同时我也感觉好似自己做完作业后还是没学到啥，这是正常的吗？还请助教帮忙耐心解答下，谢谢了！",
+    "status": 1,
+    "name": "Aaron",
+    "student_no": "G20250805010079"
+  },
+  {
+    "id": 19609,
+    "article_id": 1025885,
+    "content": "https://gitee.com/brother-mountain-fights/homework/tree/master",
+    "status": 1,
+    "name": "菠萝吹雪—Code",
+    "student_no": "G20210698010311"
+  },
+  {
+    "id": 19607,
+    "article_id": 1025885,
+    "content": "https://github.com/1qq-1233/week_02",
+    "status": 1,
+    "name": "hush",
+    "student_no": "G20261786020109"
+  }
+]

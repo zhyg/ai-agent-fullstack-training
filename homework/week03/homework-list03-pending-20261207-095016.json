@@ -1,0 +1,26 @@
+[
+  {
+    "id": 19617,
+    "article_id": 1025938,
+    "content": "### 产物\n\n| 内容 | 路径 |\n|---|---|\n| 完整运行日志 | [runs/delivery/real_run_after_fix/run.log](./runs/delivery/real_run_after_fix/run.log) |\n| 真实模型请求/响应轨迹 | [model_trace.jsonl](./runs/delivery/real_run_after_fix/model_trace.jsonl) |\n| 模型改动 Diff | [workspace.diff](./runs/delivery/real_run_after_fix/workspace.diff) |\n| 测试结果 | [test_result.txt](./runs/delivery/real_run_after_fix/test_result.txt) |\n| 审计黑匣子 | [audit.jsonl](./runs/delivery/real_run_after_fix/audit.jsonl) |\n| 状态快照 | [state.json](./runs/delivery/real_run_after_fix/state.json) |\n| 单测回归（56 passed / 2 skipped） | [test_after_fix.log](./runs/delivery/test_after_fix.log) |",
+    "status": 2,
+    "name": "jensen",
+    "student_no": "G20247585010117"
+  },
+  {
+    "id": 19613,
+    "article_id": 1025938,
+    "content": "https://github.com/canyuda/agentStudyCodeProject/tree/main/homework/03-guarded-harness",
+    "status": 1,
+    "name": "灿若繁星先生",
+    "student_no": "G20210579070203"
+  },
+  {
+    "id": 19604,
+    "article_id": 1025938,
+    "content": "https://gitee.com/nd-fuyu/geek-ai/tree/master/week3/smolagents-main",
+    "status": 1,
+    "name": "fuyu-fwj",
+    "student_no": "G20210447120132"
+  }
+]
