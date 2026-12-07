@@ -58,3 +58,5 @@ python3 .agents/skills/downloading-feishu-homework/scripts/feishu_docx.py check 
 核对失败时改脚本，不手工补 Markdown。图片用 `identify` 核对宽高和文档记录一致。
 
 遇到脚本不认识的块类型时，它会退出并写出类型。先扩展 `scripts/feishu_docx.py` 并用已保存的响应复跑，再交付。
+
+文档表格的单元格不在 `children` 里，顺序由 `rows_id`、`columns_id` 和 `cell_set` 决定。流程图是 `isv` 块，源码在 `data.data`。附件可以嵌在文字的 `inlineblock` 里，不在页面的 `children` 里；下载时 `mount_node_token` 用文件块自己的 id。这三种都由 `scripts/feishu_docx.py` 渲染和列入清单，不手写。

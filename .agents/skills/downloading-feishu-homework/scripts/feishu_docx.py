@@ -54,7 +54,7 @@ def plain_text(block: dict) -> str:
     return "".join(text[key] for key in sorted(text, key=int))
 
 
-def formatted_text(block: dict) -> str:
+def formatted_text(block: dict, blocks: dict | None = None) -> str:
     text_node = block.get("text") or {}
     attributed = text_node.get("initialAttributedTexts") or {}
     pieces = attributed.get("text") or {}
@@ -75,10 +75,18 @@ def formatted_text(block: dict) -> str:
             part = segment[position:position + length]
             position += length
             names = set()
+            embedded = []
             for number in re.findall(r"\*([0-9a-z]+)", match.group(1)):
                 entry = pool.get(str(int(number, 36)))
-                if entry:
-                    names.add(entry[0])
+                if not entry:
+                    continue
+                names.add(entry[0])
+                if entry[0] == "inlineblock":
+                    embedded.append(entry[1])
+            if embedded:
+                if blocks is None:
+                    raise SystemExit("行内块需要 block_map 才能渲染")
+                part = "".join(render_inline_block(blocks[block_id]["data"], block_id) for block_id in embedded)
             if "inlineCode" in names:
                 part = f"`{part}`"
             if "bold" in names:
@@ -92,12 +100,67 @@ def formatted_text(block: dict) -> str:
     return "".join(rendered)
 
 
+def markdown_table(rows: list[list[str]]) -> list[str]:
+    width = len(rows[0])
+    if any(len(row) != width for row in rows):
+        raise SystemExit("表格各行列数不一致")
+    escaped = [[cell.replace("|", "\\|") for cell in row] for row in rows]
+    header = escaped[0]
+    body = escaped[1:] or [[""] * width]
+    return [
+        "| " + " | ".join(header) + " |",
+        "| " + " | ".join("---" for _ in header) + " |",
+        *["| " + " | ".join(row) + " |" for row in body],
+    ]
+
+
 def safe_name(name: str, token: str) -> str:
     cleaned = Path(name or "").name.strip() or token
     cleaned = cleaned.replace("/", "_").replace("\\", "_")
     if cleaned in {".", ".."} or "\x00" in cleaned:
         raise SystemExit(f"附件名不合法：{name!r}")
     return cleaned
+
+
+def render_inline_block(block: dict, block_id: str) -> str:
+    kind = block["type"]
+    if kind == "file":
+        file_info = block.get("file") or {}
+        filename = safe_name(file_info.get("name"), file_info.get("token") or block_id)
+        return f"[{filename}](./{filename})"
+    raise SystemExit(f"未处理的行内块类型 {kind}（{block_id}）。先扩展脚本，不要手写内容。")
+
+
+def structural_children(blocks: dict, block: dict) -> list[str]:
+    """返回能确定顺序的子块。表格用 cell_set 按 rows_id、columns_id 定位单元格。"""
+    kind = block["type"]
+    if kind == "table":
+        rows = block.get("rows_id") or []
+        columns = block.get("columns_id") or []
+        cells = block.get("cell_set") or {}
+        if not rows or not columns or not isinstance(cells, dict):
+            raise SystemExit("表格块缺少 rows_id、columns_id 或 cell_set，不能确认单元格顺序")
+        ordered = []
+        for row_id in rows:
+            for column_id in columns:
+                cell = cells.get(f"{row_id}{column_id}")
+                block_id = cell.get("block_id") if isinstance(cell, dict) else None
+                if not block_id or block_id not in blocks:
+                    raise SystemExit(f"表格单元格 {row_id}{column_id} 没有对应块")
+                if blocks[block_id]["data"]["type"] != "table_cell":
+                    raise SystemExit(f"表格引用的 {block_id} 不是 table_cell")
+                ordered.append(block_id)
+        if len(ordered) != len(cells):
+            raise SystemExit(f"表格 cell_set 有 {len(cells)} 项，行列只有 {len(ordered)} 格")
+        return ordered
+    if kind == "text":
+        pool = ((block.get("text") or {}).get("apool") or {}).get("numToAttrib") or {}
+        embedded = [entry[1] for entry in pool.values() if entry and entry[0] == "inlineblock"]
+        for block_id in embedded:
+            if block_id not in blocks:
+                raise SystemExit(f"行内块 {block_id} 不在 block_map 里")
+        return list(block.get("children") or []) + embedded
+    return list(block.get("children") or [])
 
 
 def walk(data: dict):
@@ -108,7 +171,7 @@ def walk(data: dict):
         raise SystemExit(f"根块 {root} 不是 page")
 
     def children(block_id):
-        for child_id in blocks[block_id]["data"].get("children") or []:
+        for child_id in structural_children(blocks, blocks[block_id]["data"]):
             yield child_id
             yield from children(child_id)
 
@@ -117,6 +180,8 @@ def walk(data: dict):
     missing = [bid for bid in blocks if bid not in seen]
     if missing:
         raise SystemExit(f"有 {len(missing)} 个块不在根块树里，不能确认顺序：{', '.join(missing[:5])}")
+    if len(ordered) != len(seen):
+        raise SystemExit("块树里有重复引用，不能确认每个块只出现一次")
     return root, page, ordered
 
 
@@ -130,6 +195,21 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
     assets = []
     counters = {}
 
+    def record_file(block: dict, block_id: str) -> None:
+        file_info = block.get("file") or {}
+        token = file_info.get("token")
+        if not token or not TOKEN_RE.fullmatch(token):
+            raise SystemExit(f"文件块 {block_id} 没有合法 token")
+        filename = safe_name(file_info.get("name"), token)
+        assets.append({
+            "kind": "file",
+            "token": token,
+            "filename": filename,
+            "mount_node_token": block_id,
+            "size": file_info.get("size"),
+            "mime_type": file_info.get("mimeType"),
+        })
+
     def emit(block_id, depth):
         block = blocks[block_id]["data"]
         kind = block["type"]
@@ -141,7 +221,10 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
             for child_id in block.get("children") or []:
                 emit(child_id, depth)
             return
-        text = formatted_text(block)
+        if kind == "file":
+            record_file(block, block_id)
+            return
+        text = formatted_text(block, blocks)
         indent = "   " * depth
         if kind in HEADING_LEVEL:
             counters.clear()
@@ -151,6 +234,9 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
             if text:
                 lines.append(text)
                 lines.append("")
+            for child_id in structural_children(blocks, block):
+                if child_id not in (block.get("children") or []):
+                    emit(child_id, depth)
         elif kind in {"ordered", "bullet"}:
             counters[depth] = counters.get(depth, 0) + 1 if kind == "ordered" else 0
             marker = f"{counters[depth]}." if kind == "ordered" else "-"
@@ -159,7 +245,7 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
                 emit(child_id, depth + 1)
         elif kind == "quote_container":
             for child_id in block.get("children") or []:
-                quote = formatted_text(blocks[child_id]["data"])
+                quote = formatted_text(blocks[child_id]["data"], blocks)
                 if quote:
                     lines.append(f"> {quote}")
             lines.append("")
@@ -185,22 +271,6 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
             })
             lines.append(f"![{filename}](./{filename})")
             lines.append("")
-        elif kind == "file":
-            file_info = block.get("file") or {}
-            token = file_info.get("token")
-            if not token or not TOKEN_RE.fullmatch(token):
-                raise SystemExit(f"文件块 {block_id} 没有合法 token")
-            filename = safe_name(file_info.get("name"), token)
-            assets.append({
-                "kind": "file",
-                "token": token,
-                "filename": filename,
-                "mount_node_token": block.get("parent_id") or block_id,
-                "size": file_info.get("size"),
-                "mime_type": file_info.get("mimeType"),
-            })
-            lines.append(f"[{filename}](./{filename})")
-            lines.append("")
         elif kind == "sheet":
             token = block.get("token") or ""
             if not TOKEN_RE.fullmatch(token):
@@ -208,6 +278,34 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
             assets.append({"kind": "sheet", "token": token, "block_id": block_id, "filename": None})
             lines.append(f"> 嵌入表格未下载（token：{token}）。飞书表格使用另一套接口，本技能不猜测单元格内容。")
             lines.append("")
+        elif kind == "table":
+            rows = block.get("rows_id") or []
+            columns = block.get("columns_id") or []
+            cells = block.get("cell_set") or {}
+            rendered_rows = []
+            for row_id in rows:
+                rendered_cells = []
+                for column_id in columns:
+                    cell_id = cells[f"{row_id}{column_id}"]["block_id"]
+                    cell = blocks[cell_id]["data"]
+                    parts = []
+                    for child_id in cell.get("children") or []:
+                        child = blocks[child_id]["data"]
+                        if child["type"] != "text":
+                            raise SystemExit(f"单元格 {cell_id} 含有未处理的 {child['type']}，先扩展脚本")
+                        parts.append(formatted_text(child, blocks).replace("\n", " "))
+                    rendered_cells.append(" ".join(part for part in parts if part).strip())
+                rendered_rows.append(rendered_cells)
+            lines.extend(markdown_table(rendered_rows))
+            lines.append("")
+        elif kind == "table_cell":
+            return
+        elif kind == "isv":
+            chart = (block.get("data") or {}).get("data")
+            view = (block.get("data") or {}).get("view")
+            if view != "chart" or not isinstance(chart, str) or not chart.strip():
+                raise SystemExit(f"未处理的嵌入块 {block_id}（view={view!r}）。先扩展脚本，不要手写内容。")
+            lines.extend(["```mermaid", chart.strip(), "```", ""])
         else:
             raise SystemExit(f"未处理的块类型 {kind}（{block_id}）。先扩展 scripts/feishu_docx.py，不要手写 Markdown。")
 
@@ -229,7 +327,7 @@ def block_units(data: dict) -> list[str]:
     units = []
     for block_id in ordered:
         block = blocks[block_id]["data"]
-        if block["type"] in {"image", "file", "divider", "view", "page"}:
+        if block["type"] in {"image", "file", "divider", "view", "page", "table", "table_cell", "isv"}:
             continue
         text = re.sub(r"\s+", "", plain_text(block))
         if text:
