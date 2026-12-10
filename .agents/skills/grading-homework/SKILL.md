@@ -25,7 +25,7 @@ description: 获取极客时间训练营全部未批改作业，按文章对应�
 
 ## 3. 分发独立批改
 
-每份提交用 `create_thread` 新开一个 orb 线程（`executor: orb`，沿用当前模式），**同时最多 5 个**；有线程结束再补新的。用 `wait_for_threads` 等待，不轮询。提示按 [references/thread-brief.md](references/thread-brief.md) 填写，填入课程仓库当前分支和提交号。
+每份提交用 `create_thread` 新开一个 orb 线程（`executor: orb`，沿用当前模式），**同时最多 5 个**；有线程结束再补新的。用 `wait_for_threads` 等待，不轮询。提示按 [references/thread-brief.md](references/thread-brief.md) 填写，填入课程仓库当前分支和提交号。Gitee 提交必须保留模板里的克隆超时重试规则，按该规则用完重试次数后才因超时标记取证受阻。
 
 线程报完成后，用 `amp.download_thread_file` 把三份文件下载到本 orb 的 `.amp/in/orb-backup/grading/`，文件名保持 `<学号>-<记录号>-*`。线程因模型额度等错误中断时，`read_thread` 查看进度，再用 `send_thread_message` 让它从已有状态继续，不要重开重复评测。
 
