@@ -1,0 +1,18 @@
+[
+  {
+    "id": 19667,
+    "article_id": 1009056,
+    "content": "代码仓库链接：https://gitee.com/my249645546/geekbang-ai-agent-learning/tree/master/chapter1\n\n验收脚本：\ncd chapter1\nsource .venv/bin/activate\npython scripts/acceptance.py\n\n\n需要配置LLM的key. 放在 chapter1/.env（已被 Git 忽略），模板在 .env.example",
+    "status": 1,
+    "name": "Geek_249645546",
+    "student_no": "G19701786020272"
+  },
+  {
+    "id": 19664,
+    "article_id": 1009056,
+    "content": "https://github.com/wm123666/ai-chat-api.git",
+    "status": 1,
+    "name": "祢、",
+    "student_no": "G20261339010123"
+  }
+]
