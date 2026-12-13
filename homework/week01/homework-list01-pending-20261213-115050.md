@@ -29,9 +29,9 @@ https://github.com/sssss3001/llm-gateway
 一、两种协议适配（Anthropic Messages）
 已新增 AnthropicMessagesProvider，手写 HTTP 实现，未引入新依赖；DeepSeek 同时支持两套协议：
 
-chat_completions → 
+chat_completions →
 https://api.deepseek.com/chat/completions
-anthropic_messages → 
+anthropic_messages →
 https://api.deepseek.com/anthropic/v1/messages
 
 gateway通过 protocol 字段选择适配器
