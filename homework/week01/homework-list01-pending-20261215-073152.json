@@ -1,0 +1,18 @@
+[
+  {
+    "id": 19713,
+    "article_id": 1009056,
+    "content": "老师您好，感谢您的反馈。四个问题均已修复，具体如下。\n\n1. Anthropic 结构化\n已在 AnthropicMessagesProvider._payload 中，当请求包含结构化要求时，把「只输出合法 JSON + JSON Schema」追加到 system提示词，并保留网关统一的出口校验。\n\n验证：使用自然语言请求「推荐一本 AI 书」，且没有主动要求 JSON；上游返回结果后，网关得到 valid=true、structured={\"title\": ...}。验收脚本已新增第 7b 项，测试 test_payload_injects_schema_into_system 验证了请求体确实包含 Schema 提示。\n\n2. Anthropic 流式终止\n已解析 Anthropic 的 error 事件，并按类型映射为统一错误；新增 last_completed，只有收到 message_stop 才视为完整终止；流结束时如果没有 message_stop，就抛出 ProviderConnection。\n\n测试覆盖了三种顺序：\n\n正文 → stop_reason → message_stop：成功\n正文 → stop_reason → error：报错，且不发 done\n正文 → EOF：报错，且不发 done\n\n3. 网关流式限流\nGateway.stream 改为在调用时立即执行 preflight，/gateway/chat 路由先创建流、再构造 StreamingResponse。超限时，异常会在响应头之前抛出，返回真实的 HTTP 429。\n\n测试同时覆盖：\n\n/agents/chat 流式超限 → 429\n/gateway/chat 流式超限 → 429\nadmitted 语义下不会重复消耗配额\n\n4. 推理 Token 与失败统计\n新增 reasoning_tokens_from_usage，兼容 completion_tokens_details.reasoning_tokens 和 output_tokens_details.thinking_tokens 两种结构；\n结构化 valid=false 时，Trace 记 status=\"error\"、error_code 为具体原因、valid=false，summary 的错误率随之增加；\n用带嵌套结构的 usage 走完 Provider → Gateway → Trace 全链路断言，不再只用简化假数据。\n\n\n当前结果\n测试：104 passed\n验收脚本：9 通过 / 0 失败 / 0 未验证（含 Anthropic 消息协议与 Anthropic 结构化）\n新增 Anthropic 适配器单测 tests/test_anthropic.py，覆盖请求映射、流式终态、错误事件和 usage 映射。\n\n再次感谢您的点评。",
+    "status": 2,
+    "name": "Geek_249645546",
+    "student_no": "G19701786020272"
+  },
+  {
+    "id": 19711,
+    "article_id": 1009056,
+    "content": "根据改进建议，在原仓库继续提交了一版",
+    "status": 2,
+    "name": "祢、",
+    "student_no": "G20261339010123"
+  }
+]
