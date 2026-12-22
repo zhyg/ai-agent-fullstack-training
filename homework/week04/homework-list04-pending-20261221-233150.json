@@ -1,0 +1,26 @@
+[
+  {
+    "id": 19755,
+    "article_id": 1028370,
+    "content": "第一题：https://gitee.com/libuzuan/agent-project-memory\n第二题：https://gitee.com/libuzuan/hybrid-rag-llamaindex",
+    "status": 1,
+    "name": "小目标大成就",
+    "student_no": "G20261786010571"
+  },
+  {
+    "id": 19745,
+    "article_id": 1028370,
+    "content": "https://github.com/canyuda/agentStudyCodeProject/tree/main/homework/04-memory-and-rag",
+    "status": 1,
+    "name": "灿若繁星先生",
+    "student_no": "G20210579070203"
+  },
+  {
+    "id": 19743,
+    "article_id": 1028370,
+    "content": "完整repo和readme：https://gitee.com/futokorogin/h4-pi-rag-memory\n\n長期記憶：https://gitee.com/futokorogin/h4-pi-rag-memory/tree/main/demos/project-memory\n\nRAG：https://gitee.com/futokorogin/h4-pi-rag-memory/tree/main/demos/rag\n\n最近太忙了，終於有時間寫完，感謝理解。🙏",
+    "status": 1,
+    "name": "Sunny",
+    "student_no": "G20261786020038"
+  }
+]
