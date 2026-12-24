@@ -1,0 +1,26 @@
+[
+  {
+    "id": 19794,
+    "article_id": 1025938,
+    "content": "https://gitee.com/kelvin4587/homework.git\nsmolagents目录",
+    "status": 1,
+    "name": "王堃",
+    "student_no": "G20190343010568"
+  },
+  {
+    "id": 19781,
+    "article_id": 1025938,
+    "content": "https://github.com/TomYang1024/smolagents-harness",
+    "status": 1,
+    "name": "程序猿佬鸟",
+    "student_no": "G20261786020083"
+  },
+  {
+    "id": 19780,
+    "article_id": 1025938,
+    "content": "https://gitee.com/baccc/smolagent-extension.git",
+    "status": 1,
+    "name": "天马",
+    "student_no": "G20261890010217"
+  }
+]
