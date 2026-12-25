@@ -217,6 +217,7 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
     lines = [f"# {title}", "", f"来源：{source_url}", ""]
     assets = []
     counters = {}
+    heading_sequences = {}
 
     def record_file(block: dict, block_id: str) -> None:
         file_info = block.get("file") or {}
@@ -251,7 +252,18 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
         indent = "   " * depth
         if kind in HEADING_LEVEL:
             counters.clear()
-            lines.append(f"{'#' * HEADING_LEVEL[kind]} {text}")
+            level = HEADING_LEVEL[kind]
+            if block.get("seq_level") == "auto":
+                for existing_level in list(heading_sequences):
+                    if existing_level > level:
+                        del heading_sequences[existing_level]
+                sequence = block.get("seq")
+                number = int(sequence) if str(sequence).isdigit() else heading_sequences.get(level, 0) + 1
+                heading_sequences[level] = number
+                text = f"{number}. {text}"
+            else:
+                heading_sequences.clear()
+            lines.append(f"{'#' * level} {text}")
             lines.append("")
         elif kind == "text":
             if text:
