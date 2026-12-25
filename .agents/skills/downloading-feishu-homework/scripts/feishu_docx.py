@@ -62,12 +62,22 @@ def formatted_text(block: dict, blocks: dict | None = None) -> str:
     pool = (text_node.get("apool") or {}).get("numToAttrib") or {}
     if not isinstance(pieces, dict):
         return ""
-    rendered = []
+    groups = []
+
+    def append(part: str, names: set) -> None:
+        if not part:
+            return
+        formats = frozenset(names & {"bold", "italic", "strikethrough"})
+        if groups and groups[-1][0] == formats:
+            groups[-1][1].append(part)
+        else:
+            groups.append((formats, [part]))
+
     for key in sorted(pieces, key=int):
         segment = pieces[key]
         markup = attribs.get(key) if isinstance(attribs, dict) else None
         if not markup:
-            rendered.append(segment)
+            append(segment, set())
             continue
         position = 0
         for match in re.finditer(r"((?:\*[0-9a-z]+)*)\+([0-9a-z]+)", markup):
@@ -89,14 +99,27 @@ def formatted_text(block: dict, blocks: dict | None = None) -> str:
                 part = "".join(render_inline_block(blocks[block_id]["data"], block_id) for block_id in embedded)
             if "inlineCode" in names:
                 part = f"`{part}`"
-            if "bold" in names:
-                part = f"**{part}**"
-            if "italic" in names:
-                part = f"*{part}*"
-            if "strikethrough" in names:
-                part = f"~~{part}~~"
-            rendered.append(part)
-        rendered.append(segment[position:])
+            append(part, names)
+        append(segment[position:], set())
+
+    rendered = []
+    for formats, parts in groups:
+        text = "".join(parts)
+        if not formats or not text.strip():
+            rendered.append(text)
+            continue
+        leading_length = len(text) - len(text.lstrip())
+        trailing_start = len(text.rstrip())
+        leading = text[:leading_length]
+        core = text[leading_length:trailing_start]
+        trailing = text[trailing_start:]
+        if "bold" in formats:
+            core = f"**{core}**"
+        if "italic" in formats:
+            core = f"*{core}*"
+        if "strikethrough" in formats:
+            core = f"~~{core}~~"
+        rendered.append(leading + core + trailing)
     return "".join(rendered)
 
 
@@ -278,6 +301,21 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
             assets.append({"kind": "sheet", "token": token, "block_id": block_id, "filename": None})
             lines.append(f"> 嵌入表格未下载（token：{token}）。飞书表格使用另一套接口，本技能不猜测单元格内容。")
             lines.append("")
+        elif kind == "whiteboard":
+            token = block.get("token") or ""
+            if not TOKEN_RE.fullmatch(token):
+                raise SystemExit(f"画板块 {block_id} 没有合法 token")
+            filename = f"whiteboard-{token}.jpg"
+            assets.append({
+                "kind": "whiteboard",
+                "token": token,
+                "filename": filename,
+                "mount_node_token": block_id,
+                "size": None,
+                "mime_type": "image/jpeg",
+            })
+            lines.append(f"![嵌入画板](./{filename})")
+            lines.append("")
         elif kind == "table":
             rows = block.get("rows_id") or []
             columns = block.get("columns_id") or []
@@ -315,7 +353,7 @@ def render(data: dict, source_url: str) -> tuple[str, list[dict]]:
         emit(block_id, 0)
 
     markdown = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
-    names = [item["filename"] for item in assets]
+    names = [item["filename"] for item in assets if item["filename"] is not None]
     if len(names) != len(set(names)):
         raise SystemExit(f"附件文件名重复：{names}")
     return markdown, assets
@@ -329,14 +367,14 @@ def block_units(data: dict) -> list[str]:
         block = blocks[block_id]["data"]
         if block["type"] in {"image", "file", "divider", "view", "page", "table", "table_cell", "isv"}:
             continue
-        text = re.sub(r"\s+", "", plain_text(block))
+        text = re.sub(r"[\s*`~]+", "", plain_text(block))
         if text:
             units.append(text)
     return units
 
 
 def check(data: dict, markdown: str) -> None:
-    actual = re.sub(r"\s+", "", markdown).replace("`", "")
+    actual = re.sub(r"[\s*`~]+", "", markdown)
     position = 0
     count = 0
     for unit in block_units(data):
