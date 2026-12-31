@@ -17,18 +17,49 @@ DeerFlow 真机模式会把完整 Skill 作为提示内容；需要根据实际�
 
 ```course-policy
 {
-  "critical_fields": [],
+  "critical_fields": [
+    "candidates",
+    "scenario",
+    "cutoff"
+  ],
   "dimensions": [
     {
       "name": "效果",
       "question": "文档描述何种检索能力，哪些业务指标尚未实测？",
       "section": "效果分析"
+    },
+    {
+      "name": "部署",
+      "question": "固定版本文档说明了哪些本地运行方式、安装依赖与环境要求？",
+      "section": "部署分析"
+    },
+    {
+      "name": "权限",
+      "question": "项目组隔离与访问权限由哪一层保障，哪些能力在现有资料中尚未验证？",
+      "section": "权限分析"
+    },
+    {
+      "name": "成本",
+      "question": "测算总拥有成本还缺少哪些硬件、数据规模、并发、模型与运维输入？",
+      "section": "成本分析"
+    },
+    {
+      "name": "维护",
+      "question": "不同版本间的能力差异、索引配置变化与持续运维依赖有哪些？",
+      "section": "维护分析"
     }
   ],
-  "propagate_constraints": false,
-  "require_conditions": false
+  "propagate_constraints": true,
+  "require_conditions": true
 }
 ```
+
+### 规则说明
+
+- `critical_fields`：将 `candidates`、`scenario`、`cutoff` 设为必填范围边界；任意缺项须一次性汇总到 `open_questions` 并置为 `needs_clarification`，避免静默补全或盲目检索。
+- `dimensions`：覆盖效果、部署、权限、成本、维护五个维度，所有问题均保持可核验、不预设产品排名或结论，明确区分“文档已说明”与“尚未实测/缺少输入”。
+- `propagate_constraints`：开启后，当输入包含 `local_priority=true` 时，自动将“本地部署优先”约束同步传播到部署维度的研究问题与报告提纲章节。
+- `require_conditions`：第一章与第四章基线（v1）阶段保持 `false`；第四章单变量实验（v2）再改为 `true`，为报告生成增加“缺少 `conditions` 即拒绝”的程序门控。
 
 ## 阶段与产物
 

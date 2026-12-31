@@ -1,0 +1,50 @@
+{
+  "comparable": true,
+  "mismatches": [],
+  "before_run": "course-6317b8fd2c5a4a4f95a9f305e7da100e",
+  "after_run": "course-f9bba9e7ea0a46e0adfb4b655b672269",
+  "skill_changed": true,
+  "before_evaluation": {
+    "status": "completed",
+    "hard_checks_passed": true,
+    "errors": [],
+    "structural_score": 9,
+    "max_structural_score": 9,
+    "score_meaning": "三个主张各有条件、理由、证据三项结构；不是语义正确率或模型评分。",
+    "human_review": "pending",
+    "semantic_score": null
+  },
+  "after_evaluation": {
+    "status": "completed",
+    "hard_checks_passed": true,
+    "errors": [],
+    "structural_score": 9,
+    "max_structural_score": 9,
+    "score_meaning": "三个主张各有条件、理由、证据三项结构；不是语义正确率或模型评分。",
+    "human_review": "pending",
+    "semantic_score": null
+  },
+  "elapsed_seconds": [
+    0.057786859571933746,
+    0.04654722847044468
+  ],
+  "usage": [
+    {
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "provider_calls": 0,
+      "measurement": "not_applicable_no_llm_calls"
+    },
+    {
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "provider_calls": 0,
+      "measurement": "not_applicable_no_llm_calls"
+    }
+  ],
+  "decision": "保留 v2（require_conditions=true 作为防回归程序门控；基线同分，待人工复核确认）",
+  "rationale": "对比 runs/l04-v1（run_id: course-6317b8fd2c5a4a4f95a9f305e7da100e，skill_hash: b1050408...，require_conditions=false）与 runs/l04-v2（run_id: course-f9bba9e7ea0a46e0adfb4b655b672269，skill_hash: 9c7004ab...，require_conditions=true）：在固定输入、资料、映射、主张与运行配置条件下（comparable=true，mismatches=[]，仅 skill_hash 变化），两者的 evaluation.json 均为 hard_checks_passed=true、structural_score=9/9、human_review=pending；耗时 0.058s vs 0.047s，离线模式下 usage 的 token 数值均为 null 且 provider_calls=0。v1 与 v2 同分属于合理结果，因为 claims/workbook.json 三条主张均已具备完整 conditions；保留 v2 的依据是在 report_stage 增加“缺少 conditions 即拒绝生成报告”的程序防回归门控，不将同分伪装为质量改善。同时 runs/l04-budget/stop.json 记录了 controlled_budget、after_plan_before_tools、controlled=true 及未完成阶段，且未生成 sources.json 或最终报告。本结果仅为离线单案例，不代表 LLM 总体性能，且 human_review 保持 pending，待讲师人工复核语义结论。",
+  "scope": "确定性离线回归只验证课程程序及 Skill 策略；不能作为 LLM A/B 质量结论。"
+}

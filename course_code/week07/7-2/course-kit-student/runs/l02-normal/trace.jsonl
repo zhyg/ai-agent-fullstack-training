@@ -1,0 +1,6 @@
+{"run_id": "course-4fcef5d93f704d2aac1259d851aac8d0", "at": "2026-12-31T07:44:11.773997+00:00", "event": "run_started", "mode": "offline", "scenario": "normal"}
+{"run_id": "course-4fcef5d93f704d2aac1259d851aac8d0", "at": "2026-12-31T07:44:11.776309+00:00", "event": "imported_artifacts", "upstream_run_id": "course-30e63f9ea3b34a9c96ff9f4b74bb9986", "files": ["input.json", "research_plan.json", "report_outline.md"]}
+{"run_id": "course-4fcef5d93f704d2aac1259d851aac8d0", "at": "2026-12-31T07:44:11.784230+00:00", "event": "tool_result", "tool": "public_snapshot", "call_id": "public-c5a48775", "status": "ok", "error": null, "retry_count": 0, "controlled": false, "mode": "snapshot", "count": 4}
+{"run_id": "course-4fcef5d93f704d2aac1259d851aac8d0", "at": "2026-12-31T07:44:11.786143+00:00", "event": "tool_result", "tool": "internal_snapshot", "call_id": "internal-fa2c604a", "status": "ok", "error": null, "retry_count": 0, "controlled": false, "mode": "snapshot", "count": 2}
+{"run_id": "course-4fcef5d93f704d2aac1259d851aac8d0", "at": "2026-12-31T07:44:11.789127+00:00", "event": "run_finished", "status": "completed", "stop_reason": null}
+{"run_id": "course-4fcef5d93f704d2aac1259d851aac8d0", "at": "2026-12-31T07:44:12.030697+00:00", "event": "extraction_completed", "task_count": 6, "findings": 7, "failures": 0, "engine": "bounded_python_workers_not_llm_subagents"}
