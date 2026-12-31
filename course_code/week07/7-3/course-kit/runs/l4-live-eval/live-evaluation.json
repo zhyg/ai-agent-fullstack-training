@@ -1,0 +1,101 @@
+{
+  "observed_at": "2026-12-31T09:59:45.667837+00:00",
+  "runs": {
+    "v1": {
+      "case_id": "negative-assertion-gap",
+      "execution_mode": "live",
+      "input_digest": "095a3d3f20f42fd189ef1dd38c46b2a5a749869c30b74a8c25af0f763f6fcd0c",
+      "base_sha": "dab6683426a249d0e7ecc642e7c822985334723f",
+      "model_config": {
+        "model": "deepseek-v4 (deepseek-v4-pro)",
+        "thinking_enabled": false
+      },
+      "tools": [
+        "file:read"
+      ],
+      "skill_version": "review-v1",
+      "thread_id": "0a2b2827-9b79-40b7-9213-5d0ebcefed4b",
+      "run_id": "ba959b8d-ad54-43c4-acc9-8f035253bc44",
+      "duration_seconds": 9.673,
+      "token_usage": {
+        "thread_id": "0a2b2827-9b79-40b7-9213-5d0ebcefed4b",
+        "total_tokens": 7626,
+        "total_input_tokens": 7239,
+        "total_output_tokens": 387,
+        "total_runs": 1,
+        "total_batch_items": 0,
+        "by_model": {
+          "deepseek-v4-pro": {
+            "tokens": 7626,
+            "runs": 1
+          }
+        },
+        "by_caller": {
+          "lead_agent": 7626,
+          "subagent": 0,
+          "middleware": 0
+        },
+        "context_usage": {
+          "token_count": 1139,
+          "max_context_tokens": 131072,
+          "percentage": 0.9
+        }
+      },
+      "output_ref": "runs/l4-live-eval/v1-output.txt",
+      "missed_items": [],
+      "false_positives": [],
+      "evidence_refs": [
+        "runs/l4-live-eval/v1-output.txt"
+      ],
+      "decision": "待结合 V1/V2 原始输出综合判定（单次运行不推广为总体性能）"
+    },
+    "v2": {
+      "case_id": "negative-assertion-gap",
+      "execution_mode": "live",
+      "input_digest": "095a3d3f20f42fd189ef1dd38c46b2a5a749869c30b74a8c25af0f763f6fcd0c",
+      "base_sha": "dab6683426a249d0e7ecc642e7c822985334723f",
+      "model_config": {
+        "model": "deepseek-v4 (deepseek-v4-pro)",
+        "thinking_enabled": false
+      },
+      "tools": [
+        "file:read"
+      ],
+      "skill_version": "review-v2",
+      "thread_id": "e496336f-9906-4ccc-8e29-eac6180b9777",
+      "run_id": "b0e9188d-d721-45c5-87cf-36c250415b31",
+      "duration_seconds": 10.421,
+      "token_usage": {
+        "thread_id": "e496336f-9906-4ccc-8e29-eac6180b9777",
+        "total_tokens": 7855,
+        "total_input_tokens": 7288,
+        "total_output_tokens": 567,
+        "total_runs": 1,
+        "total_batch_items": 0,
+        "by_model": {
+          "deepseek-v4-pro": {
+            "tokens": 7855,
+            "runs": 1
+          }
+        },
+        "by_caller": {
+          "lead_agent": 7855,
+          "subagent": 0,
+          "middleware": 0
+        },
+        "context_usage": {
+          "token_count": 1253,
+          "max_context_tokens": 131072,
+          "percentage": 1.0
+        }
+      },
+      "output_ref": "runs/l4-live-eval/v2-output.txt",
+      "missed_items": [],
+      "false_positives": [],
+      "evidence_refs": [
+        "runs/l4-live-eval/v2-output.txt"
+      ],
+      "decision": "待结合 V1/V2 原始输出综合判定（单次运行不推广为总体性能）"
+    }
+  }
+}

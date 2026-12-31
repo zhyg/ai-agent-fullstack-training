@@ -1,0 +1,52 @@
+{
+  "student_id": "zhyg",
+  "lesson": "lesson-03",
+  "minutes_used": 30,
+  "execution_mode": "live_acp+local_python_tests",
+  "input_refs": [
+    "checkpoints/C2",
+    "runs/submissions/l3-acp-task.txt",
+    "work/lesson-03/tests/test_baseline.py",
+    "work/lesson-03/tests/test_acceptance.py"
+  ],
+  "artifact_refs": [
+    "runs/l3-baseline/tests.json",
+    "runs/l3-deerflow-acp/acp-live-run.json",
+    "runs/submissions/l3-acp-record.json",
+    "runs/submissions/l3-tickets.diff",
+    "runs/l3-architect-review/architect-review.json",
+    "runs/submissions/l3-review.json",
+    "runs/l3-tests/tests.json",
+    "runs/l3-tests/test.log",
+    "runs/l3-version/snapshot.json",
+    "runs/l3-http-smoke/http-smoke.json"
+  ],
+  "criteria_results": [
+    {
+      "criterion": "L3-BASELINE",
+      "passed": true,
+      "evidence": "runs/l3-baseline/tests.json: 6/6 passed, unchanged_during_test=true"
+    },
+    {
+      "criterion": "L3-LIVE-ACP-EDIT",
+      "passed": true,
+      "evidence": "DeerFlow developer thread=1c4e9964-cff7-4075-948e-e946c8fae25e, run_id=a187bafa-a59d-47f3-b897-0d6815c95dd8, invoke_acp_agent(codex) modified only app/tickets.py (+6/-1)"
+    },
+    {
+      "criterion": "L3-INDEPENDENT-REVIEW",
+      "passed": true,
+      "evidence": "DeerFlow architect thread=c16d233b-9bb8-4897-9d5a-787c50777291, run_id=d7db5088-9a0e-4267-b0b4-a7e7e2d9661c + runs/submissions/l3-review.json"
+    },
+    {
+      "criterion": "L3-FULL-TESTS",
+      "passed": true,
+      "evidence": "runs/l3-tests/tests.json: 12/12 passed, errors=0, skipped=0, unchanged_during_test=True"
+    },
+    {
+      "criterion": "L3-SNAPSHOT-AND-HTTP",
+      "passed": true,
+      "evidence": "runs/l3-version/snapshot.json source_digest=2ab40a58bbcfa9ab24dbb3eb7c95f242389c62a803d63e0e25c4f2610fce1155; port 8765 HTTP smoke 9/9 passed"
+    }
+  ],
+  "open_items": []
+}

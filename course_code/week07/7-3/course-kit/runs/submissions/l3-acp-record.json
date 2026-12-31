@@ -1,0 +1,15 @@
+{
+  "execution_mode": "live_acp",
+  "agent": "codex",
+  "launcher_version": "@agentclientprotocol/codex-acp@2.18.0 (Codex CLI 0.180.0)",
+  "model_config": "lead=deepseek-v4-pro (thinking_enabled=false); acp=codex default (gpt-6.3-astra)",
+  "workspace": "/home/zhangyangong/workspace/deer-flow-class/backend/.deer-flow/users/eebb5f24-250f-41fa-b84b-7a17f6019696/threads/1c4e9964-cff7-4075-948e-e946c8fae25e/acp-workspace/repo",
+  "base_sha": "dab6683426a249d0e7ecc642e7c822985334723f",
+  "source_digest": "2ab40a58bbcfa9ab24dbb3eb7c95f242389c62a803d63e0e25c4f2610fce1155",
+  "prompt_ref": "runs/submissions/l3-acp-task.txt",
+  "output_ref": "runs/l3-deerflow-acp/acp-live-run.json",
+  "test_ref": "runs/l3-tests/tests.json",
+  "run_id": "a187bafa-a59d-47f3-b897-0d6815c95dd8",
+  "error_category": null,
+  "open_items": []
+}

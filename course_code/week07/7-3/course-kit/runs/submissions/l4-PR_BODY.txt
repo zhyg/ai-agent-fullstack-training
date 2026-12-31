@@ -1,0 +1,21 @@
+为已有 GET /tickets 增加 priority 筛选（关联 Issue #1 / REQ-01 version 1）。
+
+问题与行为
+- AC1：不传 priority 参数时保持既有排序（created_at 降序）、分页（page/page_size）、total 与租户隔离。
+- AC2：合法值仅限 low、medium、high，先按租户和 priority 筛选，再计算 total 与分页，返回目标项且排除非目标项。
+- AC3：非法值（含 urgent、HIGH、other 及空字符串 ""）返回 HTTP 400 且 error.code=INVALID_PRIORITY。
+
+最终改动
+- 仅修改 app/tickets.py（由 DeerFlow developer Agent 通过 invoke_acp_agent 调用 @agentclientprotocol/codex-acp@2.18.0 在隔离副本实现，并通过 architect 独立审查）。
+- 关联 REQ-01（version 1）及任务 T3/T4/T5/T6，未改动 tests/ 与 fixtures/。
+
+验证
+- 基线 SHA：dab6683426a249d0e7ecc642e7c822985334723f
+- 当前 PR Head SHA：4236e3cd12d0bc88420a0a4b1710454d627e3edd
+- 本地验收：python3 course.py test --project work/lesson-03 --suite all --out runs/l3-tests（12/12 通过，exit_code=0，errors=0，skipped=0，unchanged_during_test=true）
+- 本地 HTTP 8765 冒烟：runs/l3-http-smoke/http-smoke.json（9/9 场景通过）
+- 远端 CI（quality）：随本 Draft PR 触发，等待 GitHub Actions 完成并由 collect-pr 与 checkout 日志核对实际 tested_sha。
+
+审查与未完成项
+- 独立审查证据：runs/l3-architect-review/architect-review.json 与 runs/submissions/l3-review.json
+- 本 PR 为教学草稿 PR，按课程要求不执行合并。

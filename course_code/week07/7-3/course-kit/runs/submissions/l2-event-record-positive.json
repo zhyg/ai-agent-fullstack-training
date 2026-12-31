@@ -1,0 +1,20 @@
+{
+  "execution_mode": "live_local_signed_webhook",
+  "comment_url": "https://github.com/zhyg/sw-factory-course/issues/1#issuecomment-8250660636",
+  "delivery_id": "58167f79-d92b-4f82-875f-ae36d031f826",
+  "event": "issue_comment",
+  "action": "created",
+  "effective_mention": "@course-factory-bot",
+  "filter_reason": "accepted",
+  "fired_agents": [
+    "product"
+  ],
+  "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+  "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+  "artifact_refs": [
+    "runs/l2-deerflow-webhook/webhook-verification.json",
+    "runs/l2-mcp-verify/mcp-verify.json",
+    "runs/l2-allowed/event-result.json"
+  ],
+  "observed_at": "2026-12-31T09:56:16.179548+00:00"
+}

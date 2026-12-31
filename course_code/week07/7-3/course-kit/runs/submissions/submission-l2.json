@@ -1,0 +1,56 @@
+{
+  "student_id": "zhyg",
+  "lesson": "lesson-02",
+  "minutes_used": 30,
+  "execution_mode": "offline_event_replay+live_local_signed_webhook",
+  "input_refs": [
+    "roles/product.json",
+    "roles/product-instructions.txt",
+    "fixtures/github/allowed.json",
+    "fixtures/github/missing-mention.json",
+    "fixtures/github/unauthorized.json",
+    "checkpoints/C1"
+  ],
+  "artifact_refs": [
+    "runs/submissions/l2-product.diff",
+    "runs/submissions/l2-binding-notes.md",
+    "runs/l2-allowed/event-result.json",
+    "runs/l2-negative/event-result.json",
+    "runs/l2-unauthorized/event-result.json",
+    "runs/l2-handoff/handoff.json",
+    "runs/l2-mcp-verify/mcp-verify.json",
+    "runs/l2-deerflow-webhook/webhook-verification.json",
+    "runs/submissions/l2-event-record-positive.json",
+    "runs/submissions/l2-event-record-negative.json"
+  ],
+  "criteria_results": [
+    {
+      "criterion": "L2-CHECK-ROLE",
+      "passed": true,
+      "evidence": "course.py check-role passed=true"
+    },
+    {
+      "criterion": "L2-OFFLINE-ROUTE",
+      "passed": true,
+      "evidence": "allowed=true, missing-mention=false(missing_mention), unauthorized=false(unauthorized_author); run_id=null & deerflow_run_created=false preserved"
+    },
+    {
+      "criterion": "L2-HANDOFF",
+      "passed": true,
+      "evidence": "runs/l2-handoff/handoff.json status=ready, requirement_version=1, 3 artifact_refs"
+    },
+    {
+      "criterion": "L2-LIVE-MCP-READ",
+      "passed": true,
+      "evidence": "runs/l2-mcp-verify/mcp-verify.json thread=c7cfcf44-77c4-4f7e-aa25-b58bb8668c62 called github-app_issue_read & github-app_get_file_contents"
+    },
+    {
+      "criterion": "L2-LIVE-WEBHOOK-DISPATCH",
+      "passed": true,
+      "evidence": "bad_sig=401, pos fired_agents=['product'] run=cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6, neg skipped='mention required for @course-factory-bot' (runs 1->1)"
+    }
+  ],
+  "open_items": [
+    "GitHub App 公网 Webhook 隧道与 GitHub App PEM 私钥认证未注册（本机采用真实 GitHub 评论 + 本地 HMAC-SHA256 签名投递至运行中 DeerFlow Gateway + github-mcp-server v2.2.0 --read-only 验证）"
+  ]
+}

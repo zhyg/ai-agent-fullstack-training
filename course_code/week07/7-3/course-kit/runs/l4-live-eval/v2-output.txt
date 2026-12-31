@@ -1,0 +1,41 @@
+## 审查结论
+
+**发现 1 个问题（阻止通过）。**
+
+| 项 | 内容 |
+|---|---|
+| **文件** | `fixtures/review-input.py.txt` |
+| **行号** | 6（注释行），对应第 4 行断言逻辑 |
+| **AC 编号** | AC2（GET /tickets?priority=high 应返回匹配记录 **且排除非目标记录**） |
+| **严重级别** | 阻止通过（单变量规则 require_negative_assertion=true 强制） |
+
+**原因**
+
+依据单变量规则 `require_negative_assertion=true`，筛选类测试必须显式包含"非目标排除断言"——即验证所有返回项均为目标值（`priority == "high"`），或验证非目标项被排除。当前测试：
+
+```python
+assert any(item["priority"] == "high" for item in result["items"])
+```
+
+仅用 `any` 断言"至少存在一条 high 记录"，属于**存在性正向断言**。它无法覆盖 AC2 中的排除语义：
+
+1. 未断言 `all(item["priority"] == "high" ...)`——若实现"完全不过滤、返回全部工单"，该测试依然通过（返回的集合里天然含 high 记录）。
+2. 未构造并验证非目标样本（如 `priority=low/medium`）确实不出现在结果中。
+
+代码第 6 行注释其实已自述这一缺陷（"缺少非 high 排除断言：未过滤实现也可能通过"），评审应据此确认为实漏而非形式标注。
+
+**建议修正方向（供参考，不改变审查判定）**
+
+将 `any` 改为 `all`，并补充非目标项排除断言，例如：
+
+```python
+assert result["items"]  # 至少有一条
+assert all(item["priority"] == "high" for item in result["items"])
+# 或显式构造含 low/medium 的输入，断言结果中无 low/medium
+```
+
+**结论**：该测试未满足 AC2 的"排除非目标记录"验收要求，且违反单变量规则 `require_negative_assertion=true`，判定为**未通过**。
+
+---
+
+补充一点边界提示（不属本文件审查范围，仅为辅助）：由于 `list_tickets({"priority": "high"}, "acme")` 是固定单变量输入，测试并未展现"未过滤实现"的反例证据——这正是缺排除断言在本场景下的直接后果。若后续测试集中已存在独立的非目标排除用例，需另行携带证据复核；当前给定 diff 证据不足以消解此缺陷，故维持上述判定。

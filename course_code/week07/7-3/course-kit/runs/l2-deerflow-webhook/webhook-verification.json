@@ -1,0 +1,516 @@
+{
+  "execution_mode": "live_local_signed_webhook",
+  "note": "Real GitHub comments created on zhyg/sw-factory-course#1; signed with local HMAC-SHA256 GITHUB_WEBHOOK_SECRET and delivered to live local DeerFlow Gateway /api/webhooks/github (no external GitHub App public tunnel registered).",
+  "observed_at": "2026-12-31T09:56:16.179548+00:00",
+  "repo": "zhyg/sw-factory-course",
+  "issue_url": "https://github.com/zhyg/sw-factory-course/issues/1",
+  "bad_signature_http_status": 401,
+  "ping": {
+    "delivery_id": "a6c01de8-a0a1-4af3-9e9e-3490c68a6614",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "event": "ping",
+      "delivery": "a6c01de8-a0a1-4af3-9e9e-3490c68a6614",
+      "handled": true,
+      "dispatch": {
+        "matched_agents": [],
+        "fired_agents": [],
+        "skipped": [
+          {
+            "reason": "no_target"
+          }
+        ]
+      }
+    }
+  },
+  "positive": {
+    "comment_url": "https://github.com/zhyg/sw-factory-course/issues/1#issuecomment-8250660636",
+    "comment_id": 8250660636,
+    "delivery_id": "58167f79-d92b-4f82-875f-ae36d031f826",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "event": "issue_comment",
+      "delivery": "58167f79-d92b-4f82-875f-ae36d031f826",
+      "handled": true,
+      "dispatch": {
+        "matched_agents": [
+          "product"
+        ],
+        "fired_agents": [
+          "product"
+        ],
+        "skipped": []
+      }
+    },
+    "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+    "runs": [
+      {
+        "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+        "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+        "assistant_id": "lead_agent",
+        "status": "success",
+        "metadata": {
+          "deerflow_origin": {
+            "kind": "github",
+            "provider": "github"
+          },
+          "deerflow_trace_id": "9dffb0aaede14d65b1e20f2469f4d3bd",
+          "deerflow_assembly_evidence": {
+            "schema_version": 1,
+            "source": "host_assembly",
+            "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+            "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+            "agent": "product",
+            "model": "deepseek-v4",
+            "parameters": {},
+            "model_version": "e8a518fbc0b61a08d70766cc0f188bf29208f5b478e41d1913ba7a5ddf8afc73",
+            "instructions_version": "c87ee24c58cdf1b8478e6d646340e5b4de68ccaf1918bb562ce0731b52d4d1bc",
+            "tools_version": "0bdbc1ca92506a785da0926f03d07611e179858f74cd2c301b670b07320382cf",
+            "skills_version": "24f3a227e2e55c4e7474b36b93402fae072d95c90c422a034fa3738c2c6547ec",
+            "policy_version": "38d03f98bdf3a08983f9855f4c9200976c6f5cc5757e69867099dedc9eaed88d",
+            "version": "98d7086d3f16118f4473957079f6f32282bb4d04144ebf5a76d8f142efe67a6b"
+          }
+        },
+        "kwargs": {
+          "input": {
+            "messages": [
+              {
+                "content": "A new comment was posted on issue #1 in zhyg/sw-factory-course.\n\nParent issue:\n  Title: REQ-01 工单优先级筛选\n  Author: zhyg\n  URL: https://github.com/zhyg/sw-factory-course/issues/1\n\n  Description:\n在 GET /tickets 增加 priority 筛选。不传参数时保持排序、分页、总数和租户隔离。合法值为 low、medium、high，先筛选再计算总数和分页。其他值，包括 urgent、HIGH 和空字符串，返回 HTTP 400，error.code 为 INVALID_PRIORITY。需求版本为 1。\n\nNew comment:\n  Author: zhyg\n  URL: https://github.com/zhyg/sw-factory-course/issues/1#issuecomment-8250660636\n\n  Body:\n@course-factory-bot DF-POS-001 请用 issue_read 读取当前工单，输出 REQ-01 第 1 版的需求、任务和 AC1 至 AC3 验收映射。只在 DeerFlow 返回结果，不向 GitHub 发评论。\n\nDecide what action (if any) to take in response to this event. Your final assistant message goes to the run log. Use a configured GitHub tool for actions that require repository access.",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "human",
+                "name": null,
+                "id": "372f98ef-af6b-55bf-ba87-73610218c712"
+              }
+            ]
+          },
+          "knowledge_default_request_hash": "bfa094ca96f33f2f77966950d7ff99c73740996bc719eab70138ba1099e69d8e",
+          "config": {
+            "configurable": {
+              "checkpoint_ns": "",
+              "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+              "agent_name": "product"
+            },
+            "recursion_limit": 250
+          }
+        },
+        "multitask_strategy": "reject",
+        "created_at": "2026-12-31T09:55:05.585552+00:00",
+        "updated_at": "2026-12-31T09:56:11.213957+00:00",
+        "total_input_tokens": 17509,
+        "total_output_tokens": 6281,
+        "total_tokens": 23790,
+        "llm_call_count": 2,
+        "lead_agent_tokens": 23790,
+        "subagent_tokens": 0,
+        "middleware_tokens": 0,
+        "message_count": 6,
+        "stop_reason": null
+      }
+    ],
+    "token_usage": {
+      "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+      "total_tokens": 23790,
+      "total_input_tokens": 17509,
+      "total_output_tokens": 6281,
+      "total_runs": 1,
+      "total_batch_items": 0,
+      "by_model": {
+        "deepseek-v4-pro": {
+          "tokens": 23790,
+          "runs": 1
+        }
+      },
+      "by_caller": {
+        "lead_agent": 23790,
+        "subagent": 0,
+        "middleware": 0
+      },
+      "context_usage": {
+        "token_count": 2302,
+        "max_context_tokens": 131072,
+        "percentage": 1.8
+      }
+    },
+    "messages_preview": [
+      {
+        "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+        "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+        "event_type": "llm.human.input",
+        "category": "message",
+        "content": {
+          "content": "A new comment was posted on issue #1 in zhyg/sw-factory-course.\n\nParent issue:\n  Title: REQ-01 工单优先级筛选\n  Author: zhyg\n  URL: https://github.com/zhyg/sw-factory-course/issues/1\n\n  Description:\n在 GET /tickets 增加 priority 筛选。不传参数时保持排序、分页、总数和租户隔离。合法值为 low、medium、high，先筛选再计算总数和分页。其他值，包括 urgent、HIGH 和空字符串，返回 HTTP 400，error.code 为 INVALID_PRIORITY。需求版本为 1。\n\nNew comment:\n  Author: zhyg\n  URL: https://github.com/zhyg/sw-factory-course/issues/1#issuecomment-8250660636\n\n  Body:\n@course-factory-bot DF-POS-001 请用 issue_read 读取当前工单，输出 REQ-01 第 1 版的需求、任务和 AC1 至 AC3 验收映射。只在 DeerFlow 返回结果，不向 GitHub 发评论。\n\nDecide what action (if any) to take in response to this event. Your final assistant message goes to the run log. Use a configured GitHub tool for actions that require repository access.",
+          "additional_kwargs": {
+            "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+            "timestamp": "2026-12-31T09:55:06.381402+00:00"
+          },
+          "response_metadata": {},
+          "type": "human",
+          "name": "user-input",
+          "id": "372f98ef-af6b-55bf-ba87-73610218c712__user"
+        },
+        "metadata": {
+          "caller": "lead_agent"
+        },
+        "seq": 2,
+        "created_at": "2026-12-31T09:55:06.589220+00:00",
+        "feedback": null
+      },
+      {
+        "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+        "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+        "event_type": "llm.ai.response",
+        "category": "message",
+        "content": {
+          "content": "",
+          "additional_kwargs": {
+            "refusal": null,
+            "reasoning_content": "Let me understand the task. There's a new comment on issue #1 in zhyg/sw-factory-course. The comment asks: `@course-factory-bot DF-POS-001 请用 issue_read 读取当前工单，输出 REQ-01 第 1 版的需求、任务和 AC1 至 AC3 验收映射。只在 DeerFlow 返回结果，不向 GitHub 发评论。`\n\nSo I need to:\n1. Read the issue #1 using issue_read\n2. Produce requirement.json, tasks.json, acceptance-map.json for REQ-01 v1 (priority filter)\n3. Return results in DeerFlow only, not comment on GitHub\n\nThis matches the course-requirement-analysis skill. Let me load the skill first.\n\nLet me read the skill and the issue in parallel.\n\nActually, let me first load the skill file, and read the issue. Both are independent.\n\nThe skill is at /mnt/skills/custom/course-requirement-analysis/SKILL.md.\n\nLet me also read the issue #1 and its comments.\n\nLet me do these in parallel."
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 470,
+              "prompt_tokens": 7600,
+              "total_tokens": 8070,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 233,
+                "rejected_prediction_tokens": null,
+                "safety_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 7600
+            },
+            "model_provider": "deepseek",
+            "model_name": "deepseek-v4-pro",
+            "system_fingerprint": "d400d062347a13495558bb956f2a0a0c",
+            "id": "460707f2-d48e-4236-bd77-44522ce2c5cb",
+            "finish_reason": "tool_calls",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2cb86-4edc-71bc-ab53-812a461033de-0",
+          "tool_calls": [
+            {
+              "name": "read_file",
+              "args": {
+                "path": "/mnt/skills/custom/course-requirement-analysis/SKILL.md"
+              },
+              "id": "call_00_43JNoyy2obJl9s6tqJSU8375",
+              "type": "tool_call"
+            },
+            {
+              "name": "github-app_issue_read",
+              "args": {
+                "method": "get",
+                "owner": "zhyg",
+                "repo": "sw-factory-course",
+                "issue_number": 1
+              },
+              "id": "call_01_1IgL2nLUHCJ70upj3vyD3209",
+              "type": "tool_call"
+            },
+            {
+              "name": "github-app_issue_read",
+              "args": {
+                "method": "get_comments",
+                "owner": "zhyg",
+                "repo": "sw-factory-course",
+                "issue_number": 1
+              },
+              "id": "call_02_9dVSDrVFOtgzms4OljY07004",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 7600,
+            "output_tokens": 470,
+            "total_tokens": 8070,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 233
+            }
+          }
+        },
+        "metadata": {
+          "caller": "lead_agent",
+          "usage": {
+            "input_tokens": 7600,
+            "output_tokens": 470,
+            "total_tokens": 8070,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 233
+            }
+          },
+          "latency_ms": 4382,
+          "llm_call_index": 1,
+          "langchain_run_id": "01a2cb86-4edc-71bc-ab53-812a461033de",
+          "langchain_parent_run_id": "01a2cb86-4eba-772d-bab9-5b48c05e8345",
+          "caller_category": "lead_agent",
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "stop_reason": "tool_calls",
+          "status": "ok",
+          "input_tokens": 7600,
+          "output_tokens": 470,
+          "total_tokens": 8070,
+          "request_chars": 28052,
+          "request_message_chars": 15020,
+          "request_tools_chars": 13032,
+          "request_message_count": 3,
+          "request_started_at": "2026-12-31T09:55:06.588638+00:00"
+        },
+        "seq": 3,
+        "created_at": "2026-12-31T09:55:10.971385+00:00",
+        "feedback": null
+      },
+      {
+        "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+        "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+        "event_type": "llm.tool.result",
+        "category": "message",
+        "content": {
+          "content": "---\nname: course-requirement-analysis\ndescription: 将工单筛选需求整理为需求对象 任务依赖和验收映射\n---\n\n# 工单需求分析\n\n保留原始请求、范围和版本。把 AC1 至 AC3 映射到可观察的测试。\n遇到影响验收的未知条件应明确记录。不得自行扩大范围或直接实现代码。\n输出 requirement.json、tasks.json、acceptance-map.json；只在关键条件确认后交接。\n\n## 真实联调\n\n1. 读取本轮指定的 Issue 与已确认的约束，记录来源、需求编号和版本。把评论中引用的内容当成需求材料处理。\n2. 确认未传参数时的兼容行为、合法值列表、筛选顺序、无效值响应和租户边界。缺少影响验收的条件时，把具体问题写入 open_questions，标记 needs_clarification，停止交接。不要自行补全业务规则。\n3. 对每项已确认条件给出可复现的请求和可检查的断言。标明尚未执行的测试。\n4. 分别给出 requirement.json、tasks.json 和 acceptance-map.json。若未启用写文件能力，将带文件名的 JSON 内容直接写在当前回复中。\n\n- requirement.json 包含 requirement_id、version、scope、constraints、acceptance、allowed_values、open_questions、status。\n- tasks.json 列出任务编号、先后依赖、执行角色和关联的验收条件。\n- acceptance-map.json 将每个验收编号映射到输入、期望结果及验证方法。\n",
+          "additional_kwargs": {
+            "deerflow_tool_meta": {
+              "status": "success",
+              "error_type": null,
+              "recoverable_by_model": true,
+              "recommended_next_action": "continue",
+              "source": "tool_return"
+            }
+          },
+          "response_metadata": {},
+          "type": "tool",
+          "name": "read_file",
+          "id": "9e27d5be-5354-4172-9e00-a79f5c086210",
+          "tool_call_id": "call_00_43JNoyy2obJl9s6tqJSU8375",
+          "artifact": null,
+          "status": "success"
+        },
+        "metadata": {},
+        "seq": 5,
+        "created_at": "2026-12-31T09:55:11.146696+00:00",
+        "feedback": null
+      },
+      {
+        "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+        "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+        "event_type": "llm.tool.result",
+        "category": "message",
+        "content": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[{\"id\":8250660636,\"body\":\"@course-factory-bot DF-POS-001 请用 issue_read 读取当前工单，输出 REQ-01 第 1 版的需求、任务和 AC1 至 AC3 验收映射。只在 DeerFlow 返回结果，不向 GitHub 发评论。\",\"html_url\":\"https://github.com/zhyg/sw-factory-course/issues/1#issuecomment-8250660636\",\"user\":{\"login\":\"zhyg\",\"id\":1734162,\"profile_url\":\"https://github.com/zhyg\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/1734162?v=4\"},\"author_association\":\"OWNER\",\"reactions\":{\"total_count\":0,\"+1\":0,\"-1\":0,\"laugh\":0,\"confused\":0,\"heart\":0,\"hooray\":0,\"rocket\":0,\"eyes\":0},\"created_at\":\"2026-12-31T09:54:33Z\",\"updated_at\":\"2026-12-31T09:54:33Z\"},{\"id\":8250660975,\"body\":\"DF-NEG-001 仅记录课堂讨论，本条不应触发需求分析。\",\"html_url\":\"https://github.com/zhyg/sw-factory-course/issues/1#issuecomment-8250660975\",\"user\":{\"login\":\"zhyg\",\"id\":1734162,\"profile_url\":\"https://github.com/zhyg\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/1734162?v=4\"},\"author_association\":\"OWNER\",\"reactions\":{\"total_count\":0,\"+1\":0,\"-1\":0,\"laugh\":0,\"confused\":0,\"heart\":0,\"hooray\":0,\"rocket\":0,\"eyes\":0},\"created_at\":\"2026-12-31T09:54:34Z\",\"updated_at\":\"2026-12-31T09:54:34Z\"}]",
+              "id": "lc_69756318-b20e-4f49-9a67-60f74004936d"
+            }
+          ],
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "github-app_issue_read",
+          "id": "e8cf10eb-0130-4c2c-a7ac-ca22f4108716",
+          "tool_call_id": "call_02_9dVSDrVFOtgzms4OljY07004",
+          "artifact": null,
+          "status": "success"
+        },
+        "metadata": {},
+        "seq": 6,
+        "created_at": "2026-12-31T09:55:12.073762+00:00",
+        "feedback": null
+      },
+      {
+        "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+        "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+        "event_type": "llm.tool.result",
+        "category": "message",
+        "content": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"number\":1,\"title\":\"REQ-01 工单优先级筛选\",\"body\":\"在 GET /tickets 增加 priority 筛选。不传参数时保持排序、分页、总数和租户隔离。合法值为 low、medium、high，先筛选再计算总数和分页。其他值，包括 urgent、HIGH 和空字符串，返回 HTTP 400，error.code 为 INVALID_PRIORITY。需求版本为 1。\",\"state\":\"open\",\"html_url\":\"https://github.com/zhyg/sw-factory-course/issues/1\",\"user\":{\"login\":\"zhyg\",\"id\":1734162,\"profile_url\":\"https://github.com/zhyg\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/1734162?v=4\"},\"author_association\":\"OWNER\",\"assignees\":[],\"comments\":2,\"reactions\":{\"total_count\":0,\"+1\":0,\"-1\":0,\"laugh\":0,\"confused\":0,\"heart\":0,\"hooray\":0,\"rocket\":0,\"eyes\":0},\"created_at\":\"2026-12-31T09:53:26Z\",\"updated_at\":\"2026-12-31T09:54:34Z\",\"has_parent\":false,\"has_children\":false,\"closed_by_pull_requests\":{\"total_count\":0,\"references\":[]}}",
+              "id": "lc_47fc5c6d-25bb-4a33-be1f-3e8dd71e472a"
+            }
+          ],
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "github-app_issue_read",
+          "id": "9870b179-13de-49cd-9913-2a6c07ca37b5",
+          "tool_call_id": "call_01_1IgL2nLUHCJ70upj3vyD3209",
+          "artifact": null,
+          "status": "success"
+        },
+        "metadata": {},
+        "seq": 7,
+        "created_at": "2026-12-31T09:55:12.330399+00:00",
+        "feedback": null
+      },
+      {
+        "thread_id": "1ec945bb-eff1-5010-bf62-fc750ef75914",
+        "run_id": "cba5a092-1fcf-4c2b-93f8-f7b82e41d4e6",
+        "event_type": "llm.ai.response",
+        "category": "message",
+        "content": {
+          "content": "已读取工单 REQ-01（#1）及全部评论。来源 https://github.com/zhyg/sw-factory-course/issues/1，需求版本 1。\n\n本次响应触发评论为 DF-POS-001（id 8250660636）。另一条 DF-NEG-001（id 8250660975）为课堂负样本，其内容明确\"仅记录课堂讨论，不应触发需求分析\"，本响应不处理该条。按要求，结果只在此处返回，不向 GitHub 发评论。\n\n工单已确认全部关键条件：未传参的兼容行为、合法值列表、筛选顺序、无效值响应、租户边界，无未决问题，状态为 ready_for_handoff。\n\n未启用写文件能力，以下三个交付物按技能要求直接在此返回（验收为定义，测试尚未执行）：\n\n**requirement.json**\n```json\n{\n  \"requirement_id\": \"REQ-01\",\n  \"version\": 1,\n  \"scope\": \"在 GET /tickets 增加 priority 筛选\",\n  \"constraints\": [\n    \"不传 priority 参数时，排序、分页、总数与租户隔离保持现状\",\n    \"合法值仅限 low、medium、high\",\n    \"先筛选，再计算总数与分页\",\n    \"无效值（urgent、HIGH、空字符串等）返回 HTTP 400，error.code=INVALID_PRIORITY\",\n    \"租户隔离在所有场景下保持不变（含筛选结果）\"\n  ],\n  \"acceptance\": [\"AC1\", \"AC2\", \"AC3\"],\n  \"allowed_values\": [\"low\", \"medium\", \"high\"],\n  \"open_questions\": [],\n  \"status\": \"ready_for_handoff\"\n}\n```\n\n**tasks.json**\n```json\n{\n  \"tasks\": [\n    {\n      \"task_id\": \"T1\",\n      \"title\": \"增加 priority 查询参数解析与合法值校验\",\n      \"depends_on\": [],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC1\", \"AC3\"]\n    },\n    {\n      \"task_id\": \"T2\",\n      \"title\": \"实现先筛选再计算总数与分页\",\n      \"depends_on\": [\"T1\"],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC1\"]\n    },\n    {\n      \"task_id\": \"T3\",\n      \"title\": \"实现无效值返回 HTTP 400 且 error.code=INVALID_PRIORITY\",\n      \"depends_on\": [\"T1\"],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC3\"]\n    },\n    {\n      \"task_id\": \"T4\",\n      \"title\": \"回归验证不传参数时排序、分页、总数与租户隔离不变\",\n      \"depends_on\": [\"T2\"],\n      \"role\": \"qa\",\n      \"acceptance\": [\"AC2\"]\n    }\n  ]\n}\n```\n\n**acceptance-map.json**\n```json\n{\n  \"acceptance_map\": [\n    {\n      \"ac_id\": \"AC1\",\n      \"input\": \"GET /tickets?priority=high（合法值，逐项覆盖 low/medium/high）\",\n      \"expected\": \"仅返回 priority=high 的工单；total 与分页基于筛选后的结果集计算\",\n      \"verification\": \"接口测试，断言返回项全部为 high，且 total 等于筛选后数量\",\n      \"status\": \"not_executed\"\n    },\n    {\n      \"ac_id\": \"AC2\",\n      \"input\": \"GET /tickets（不传 priority 参数）\",\n      \"expected\": \"排序、分页、总数、租户隔离均与改造前一致\",\n      \"verification\": \"回归测试，与改造前响应逐项对比（排序/分页/总数/租户隔离）\",\n      \"status\": \"not_executed\"\n    },\n    {\n      \"ac_id\": \"AC3\",\n      \"input\": \"GET /tickets?priority=urgent、?priority=HIGH、?priority=（空字符串）\",\n      \"expected\": \"HTTP 400，响应体 error.code=INVALID_PRIORITY\",\n      \"verification\": \"接口测试，断言状态码 400 且 error.code 为 INVALID_PRIORITY\",\n      \"status\": \"not_executed\"\n    }\n  ]\n}\n```\n\n补充说明（边界条件，实现时需保留）：\n\n- 空字符串与\"不传参数\"需区分：空字符串按无效值返回 400；不传参数走默认行为，二者不得混同。\n- 大小写敏感：HIGH（大写）为无效值，high（小写）为合法值，需按字面精确匹配，不做归一化或折叠。\n- 租户隔离：筛选后结果仍须保持租户隔离，不得跨租户返回数据。\n- 筛选顺序：先应用 priority 过滤，再计算 total 与分页，避免总数包含被过滤项。",
+          "additional_kwargs": {
+            "refusal": null,
+            "reasoning_content": "Let me analyze. The issue #1 describes REQ-01 priority filter. There are 2 comments:\n1. Comment id 8250660636 (the \"new comment\" in the event): `@course-factory-bot DF-POS-001 请用 issue_read 读取当前工单，输出 REQ-01 第 1 版的需求、任务和 AC1 至 AC3 验收映射。只在 DeerFlow 返回结果，不向 GitHub 发评论。`\n2. Comment id 8250660975: `DF-NEG-001 仅记录课堂讨论，本条不应触发需求分析。`\n\nThe task is to produce the three JSON deliverables. The instructions are clear. The skill requires: confirm unpassed-param compatibility, legal values list, filter order, invalid value response, tenant boundary.\n\nAll these are confirmed in the issue description:\n- 不传参数时保持排序、分页、总数和租户隔离 (default behavior preserved)\n- 合法值 low/medium/high\n- 先筛选再计算总数和分页 (filter before total & pagination)\n- 其他值 including urgent, HIGH, 空字符串 -> HTTP 400, error.code INVALID_PRIORITY\n- 版本 1\n\nSo no open questions. All conditions confirmed. The comment explicitly requests AC1 to AC3 acceptance mapping. I need to define AC1, AC2, AC3.\n\nLet me think about AC1-AC3 mapping based on the requirement:\n\nAC1: 合法值筛选 + 筛选后计算总数/分页 (priority=low/medium/high filters correctly, total & pagination computed after filtering)\nAC2: 不传参数时默认行为保持 (default: no priority param -> sorting, pagination, total, tenant isolation unchanged)\nAC3: 无效值处理 (invalid values urgent/HIGH/empty string -> HTTP 400, error.code INVALID_PRIORITY)\n\nAlso tenant isolation boundary must be preserved. I can include tenant isolation as part of AC1 or as a constraint. The memory says \"AC1 至 AC3\" — three acceptance criteria.\n\nLet me structure AC1, AC2, AC3 cleanly:\n\n- AC1: 传入合法值（low/medium/high）时，仅返回匹配 priority 的工单，总数和分页基于筛选后的结果计算。\n- AC2: 不传 priority 参数时，行为与现状一致——排序、分页、总数、租户隔离均不受影响。\n- AC3: 传入无效值（urgent、HIGH、空字符串等）时，返回 HTTP 400，响应体 error.code = INVALID_PRIORITY。\n\nTenant isolation: mention as constraint preserved across all ACs, especially AC2. Actually the issue says \"不传参数时保持排序、分页、总数和租户隔离\" — tenant isolation explicitly in default behavior. But tenant isolation should also apply to filtered results (AC1). I'll note it as a cross-cutting constraint.\n\nNow I need to output the three JSON files. The instructions: \"只在 DeerFlow 返回结果，不向 GitHub 发评论。\" So do NOT comment on GitHub. Return in DeerFlow only.\n\nThe skill says: \"若未启用写文件能力，将带文件名的 JSON 内容直接写在当前回复中。\"\n\nI do have write_file? Wait, let me check available tools. The tools available are: ls, read_file, glob, grep, present_files, present_shared_artifact, review_skill_package, list_uploaded_files, inspect_run_status, github-app_get_file_contents, github-app_issue_read, github-app_pull_request_read, invoke_acp_agent.\n\nThere's NO write_file tool in the function list! So I cannot write files. Therefore per skill instruction, I should output the JSON content directly in the reply with filenames.\n\nWait, but there's present_files which requires files in /mnt/user-data/outputs. But I can't create files without write_file. So I cannot write files. So I output JSON directly in the reply.\n\nActually wait, the soul says \"可写课程产物\" (can write course artifacts). But the actual tools available don't include write_file. So per skill: \"若未启用写文件能力，将带文件名的 JSON 内容直接写在当前回复中。\"\n\nSo I'll output the three JSON files inline, labeled with filenames.\n\nLet me now carefully craft the three JSON files.\n\nThe comment says \"输出 REQ-01 第 1 版的需求、任务和 AC1 至 AC3 验收映射\".\n\nLet me define:\n\nrequirement.json:\n```json\n{\n  \"requirement_id\": \"REQ-01\",\n  \"version\": 1,\n  \"scope\": \"在 GET /tickets 增加 priority 筛选\",\n  \"constraints\": [\n    \"不传 priority 参数时，排序、分页、总数与租户隔离行为保持不变\",\n    \"合法值仅限 low、medium、high\",\n    \"先筛选再计算总数与分页\",\n    \"无效值（urgent、HIGH、空字符串等）返回 HTTP 400，error.code 为 INVALID_PRIORITY\",\n    \"租户隔离在所有场景下保持不变\"\n  ],\n  \"acceptance\": [\"AC1\", \"AC2\", \"AC3\"],\n  \"allowed_values\": [\"low\", \"medium\", \"high\"],\n  \"invalid_values\": [\"urgent\", \"HIGH\", \"\"],\n  \"open_questions\": [],\n  \"status\": \"ready_for_handoff\"\n}\n```\n\nWait, the skill specifies fields for requirement.json: requirement_id、version、scope、constraints、acceptance、allowed_values、open_questions、status.\n\nSo I should stick to those fields. I can add invalid_values? The skill says \"requirement.json 包含 requirement_id、version、scope、constraints、acceptance、allowed_values、open_questions、status\". It says \"包含\" (contains), so it must include those fields but I could add others. To be safe and precise, I'll keep it to the specified fields and fold invalid values into constraints. Actually including invalid values in constraints is fine. But allowed_values is a field — put low/medium/high there. Invalid values go into constraints as text.\n\nLet me keep strictly to the specified schema to avoid scope creep. Actually adding invalid_values is reasonable but the skill lists exact fields. The memory says user prefers \"strict adherence to rules and no guesswork\". I'll follow the exact schema. So requirement.json fields exactly: requirement_id, version, scope, constraints, acceptance, allowed_values, open_questions, status.\n\nconstraints as array of strings. acceptance as array of AC ids.\n\ntasks.json:\n```json\n{\n  \"tasks\": [\n    {\n      \"task_id\": \"T1\",\n      \"description\": \"在 GET /tickets 增加 priority 查询参数并校验合法值\",\n      \"depends_on\": [],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC1\", \"AC3\"]\n    },\n    {\n      \"task_id\": \"T2\",\n      \"description\": \"实现先筛选再计算总数与分页\",\n      \"depends_on\": [\"T1\"],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC1\"]\n    },\n    {\n      \"task_id\": \"T3\",\n      \"description\": \"实现无效值返回 HTTP 400 且 error.code=INVALID_PRIORITY\",\n      \"depends_on\": [\"T1\"],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC3\"]\n    },\n    {\n      \"task_id\": \"T4\",\n      \"description\": \"回归验证不传参数时的排序、分页、总数与租户隔离不变\",\n      \"depends_on\": [\"T2\"],\n      \"role\": \"qa\",\n      \"acceptance\": [\"AC2\"]\n    }\n  ]\n}\n```\n\nHmm, but \"role\" — the skill says \"执行角色\" (execution role). Backend and QA are fine.\n\nActually let me simplify and make tasks align cleanly. The skill: \"tasks.json 列出任务编号、先后依赖、执行角色和关联的验收条件。\" So tasks.json needs: task id, dependencies, execution role, related acceptance conditions.\n\nLet me keep it reasonable. Maybe 3-4 tasks.\n\nLet me define tasks more aligned with ACs:\n\nT1: 增加 priority 参数解析与合法值校验 (depends_on: [], role: backend, acceptance: [AC1, AC3])\nT2: 先筛选再计算总数与分页 (depends_on: [T1], role: backend, acceptance: [AC1])\nT3: 无效值返回 HTTP 400 error.code=INVALID_PRIORITY (depends_on: [T1], role: backend, acceptance: [AC3])\nT4: 不传参数回归 + 租户隔离验证 (depends_on: [T2], role: qa, acceptance: [AC2])\n\nacceptance-map.json:\n```json\n{\n  \"acceptance_map\": [\n    {\n      \"ac_id\": \"AC1\",\n      \"input\": \"GET /tickets?priority=high（合法值）\",\n      \"expected\": \"仅返回 priority=high 的工单；total 与分页基于筛选后的结果集计算\",\n      \"verification\": \"接口测试 + 断言返回列表全为 high 且 total 等于筛选后数量\"\n    },\n    {\n      \"ac_id\": \"AC2\",\n      \"input\": \"GET /tickets（不传 priority 参数）\",\n      \"expected\": \"排序、分页、总数、租户隔离与现有行为一致\",\n      \"verification\": \"回归测试：与改造前响应对比，断言排序/分页/总数/租户隔离不变\"\n    },\n    {\n      \"ac_id\": \"AC3\",\n      \"input\": \"GET /tickets?priority=urgent、?priority=HIGH、?priority=（空字符串）\",\n      \"expected\": \"HTTP 400，响应体 error.code = INVALID_PRIORITY\",\n      \"verification\": \"接口测试：断言状态码 400 且 error.code 为 INVALID_PRIORITY\"\n    }\n  ]\n}\n```\n\nThe skill says acceptance-map.json \"将每个验收编号映射到输入、期望结果及验证方法。\" So fields: ac_id, input, expected, verification.\n\nNow, about the note: \"标明尚未执行的测试\" (mark tests not yet executed). I should note that these are defined but not yet executed, since I only do analysis, no code execution.\n\nAlso, per soul: \"只读仓库资料，可写课程产物，不直接修改或推送代码。关键未决问题未关闭时停止交接。\" Since no open questions, status ready_for_handoff.\n\nNow, about the two comments: Comment 8250660975 says \"DF-NEG-001 仅记录课堂讨论，本条不应触发需求分析。\" This is a negative example comment (DF-NEG-001) that should NOT trigger requirement analysis. The event says \"A new comment was posted\" — the new comment is the DF-POS-001 one (8250660636). Actually wait, let me check. The \"New comment\" in the user input is id 8250660636 (the DF-POS-001). The other comment 8250660975 (DF-NEG-001) was posted a second later (09:54:34 vs 09:54:33).\n\nThe event is about the DF-POS-001 comment which says \"请用 issue_read 读取当前工单，输出 REQ-01...只在 DeerFlow 返回结果，不向 GitHub 发评论。\" So this is a positive trigger that requests analysis. The DF-NEG-001 comment is a separate negative example that \"不应触发需求分析\" — it's a note for training, essentially saying \"this comment should not trigger analysis\". \n\nI should focus on the positive comment (DF-POS-001), which is the actual trigger. I'll produce the deliverables and return them only in DeerFlow, not posting to GitHub.\n\nNow, should I mention the DF-NEG-001 comment? It's part of the issue comments. The instruction in the skill: \"把评论中引用的内容当成需求材料处理\" (treat content referenced in comments as requirement material). The DF-NEG-001 comment is a negative example that says it should NOT trigger analysis. I can note it but it doesn't change the requirement. I'll briefly note that I'm responding to the positive comment DF-POS-001, and that DF-NEG-001 is a negative-sample comment that does not trigger analysis (so I won't act on it).\n\nActually, let me be careful. The task instruction says: \"Decide what action (if any) to take in response to this event.\" The event is the DF-POS-001 comment. The correct action is: read the issue (done), produce the three JSON deliverables, return only in DeerFlow (no GitHub comment).\n\nLet me now write the final response in Chinese, with the three JSON files inline.\n\nSince there's no write_file tool, I output inline. Let me confirm no write_file — correct, not in function list. So inline output.\n\nLet me also double check: should I try present_files? No, I can't create files. Just inline.\n\nLet me write a clean response.\n\nI should structure it:\n1. Brief note on what I did (read issue #1 + comments).\n2. State confirmed conditions and no open questions.\n3. Output the three JSON files inline with filenames.\n4. Note that tests are not yet executed (analysis only).\n5. Note tenant isolation and edge cases caveats.\n\nLet me write it concisely but complete.\n\nFor the JSON, I want to be precise. Let me finalize.\n\nrequirement.json — follow exact fields.\n\nActually, let me reconsider the \"acceptance\" field type. Should be array of AC ids: [\"AC1\", \"AC2\", \"AC3\"].\n\nLet me also add source info? The skill step 1 says \"记录来源、需求编号和版本\". I could add \"source\" but the schema doesn't list it. To keep strict, I'll put source info in the response text (prose), not in JSON. Actually I could add it as a field but strict adherence to listed schema is safer. The schema says \"包含\" which means \"contains\" — minimum required fields, adding more is allowed but I'll keep minimal and put source in prose.\n\nActually, let me reconsider: \"保留原始请求、范围和版本\" — preserve original request, scope, version. The scope field covers it. I'll note the source URL in prose.\n\nLet me write the final answer now.\n\nFor tasks, let me think about the \"role\" values. Common roles: backend, frontend, qa, devops. I'll use backend and qa.\n\nLet me finalize tasks.json structure. The skill says \"tasks.json 列出任务编号、先后依赖、执行角色和关联的验收条件。\" I'll use a top-level array or object. I'll use an object with \"tasks\" array to be safe? The skill doesn't specify top-level key. The requirement.json has explicit top-level fields. For tasks.json and acceptance-map.json, the structure is less rigid. I'll use arrays with clear keys.\n\nLet me use:\ntasks.json:\n```json\n{\n  \"tasks\": [\n    {\"task_id\": \"T1\", \"title\": \"...\", \"depends_on\": [], \"role\": \"backend\", \"acceptance\": [\"AC1\",\"AC3\"]},\n    ...\n  ]\n}\n```\n\nacceptance-map.json:\n```json\n{\n  \"acceptance_map\": [\n    {\"ac_id\": \"AC1\", \"input\": \"...\", \"expected\": \"...\", \"verification\": \"...\"},\n    ...\n  ]\n}\n```\n\nThis is clean.\n\nLet me also add a note about tests not executed: In acceptance-map, I can add \"status\": \"not_executed\" or mention in prose. I'll mention in prose and optionally add a field. To keep schema clean (input/expected/verification), I'll mention \"尚未执行\" in the prose note. Actually the skill step 3 says \"标明尚未执行的测试\" (mark tests not yet executed). I can add \"execution_status\": \"not_executed\" to each acceptance-map entry, or a note. I'll add a top-level field or per-entry. Let me add per-entry \"status\": \"not_executed\" — but that's extra field. Hmm. The skill's acceptance-map instruction says \"将每个验收编号映射到输入、期望结果及验证方法\" — three fields. Adding status is fine as supplementary. I'll add \"status\": \"not_executed\" to be safe about marking unexecuted tests. Actually, to be clean and match instruction, I'll put it in the prose note and also add a lightweight note.\n\nI think adding \"status\": \"not_executed\" is helpful and low-risk. I'll include it.\n\nLet me finalize the full response.\n\nOne more consideration: the memory mentions edge cases like \"empty-string vs missing-parameter distinction\" and \"case sensitivity (HIGH vs high)\" and \"tenant isolation preservation\". I should include these in caveats. These are already in constraints/invalid_values. I'll add a caveat section.\n\nNow write final answer in Chinese.\n\nLet me draft:\n\n---\n\n已读取工单 #1 及全部评论，来源 https://github.com/zhyg/sw-factory-course/issues/1，需求编号 REQ-01，版本 1。触发评论为 DF-POS-001（id 8250660636）；另一条 DF-NEG-001（id 8250660975）为课堂负样本，明确\"不应触发需求分析\"，本响应不处理该条。\n\n关键条件均已由工单确认，无 open_questions，状态 ready_for_handoff。\n\n以下为三个交付物（未启用写文件能力，按技能要求直接在此返回）。这些验收为定义，尚未执行测试。\n\n然后三个 JSON。\n\n然后 caveats。\n\nLet me write the JSON carefully.\n\nFinal JSON content:\n\n**requirement.json**\n```json\n{\n  \"requirement_id\": \"REQ-01\",\n  \"version\": 1,\n  \"scope\": \"在 GET /tickets 增加 priority 筛选\",\n  \"constraints\": [\n    \"不传 priority 参数时，排序、分页、总数与租户隔离保持现状\",\n    \"合法值仅限 low、medium、high\",\n    \"先筛选，再计算总数与分页\",\n    \"无效值（urgent、HIGH、空字符串等）返回 HTTP 400，error.code=INVALID_PRIORITY\",\n    \"租户隔离在所有场景下保持不变（含筛选结果）\"\n  ],\n  \"acceptance\": [\"AC1\", \"AC2\", \"AC3\"],\n  \"allowed_values\": [\"low\", \"medium\", \"high\"],\n  \"open_questions\": [],\n  \"status\": \"ready_for_handoff\"\n}\n```\n\n**tasks.json**\n```json\n{\n  \"tasks\": [\n    {\n      \"task_id\": \"T1\",\n      \"title\": \"增加 priority 查询参数解析与合法值校验\",\n      \"depends_on\": [],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC1\", \"AC3\"]\n    },\n    {\n      \"task_id\": \"T2\",\n      \"title\": \"实现先筛选再计算总数与分页\",\n      \"depends_on\": [\"T1\"],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC1\"]\n    },\n    {\n      \"task_id\": \"T3\",\n      \"title\": \"实现无效值返回 HTTP 400 且 error.code=INVALID_PRIORITY\",\n      \"depends_on\": [\"T1\"],\n      \"role\": \"backend\",\n      \"acceptance\": [\"AC3\"]\n    },\n    {\n      \"task_id\": \"T4\",\n      \"title\": \"回归验证不传参数时排序、分页、总数与租户隔离不变\",\n      \"depends_on\": [\"T2\"],\n      \"role\": \"qa\",\n      \"acceptance\": [\"AC2\"]\n    }\n  ]\n}\n```\n\n**acceptance-map.json**\n```json\n{\n  \"acceptance_map\": [\n    {\n      \"ac_id\": \"AC1\",\n      \"input\": \"GET /tickets?priority=high（合法值，逐项覆盖 low/medium/high）\",\n      \"expected\": \"仅返回 priority=high 的工单；total 与分页基于筛选后的结果集计算\",\n      \"verification\": \"接口测试，断言返回项全部为 high，且 total 等于筛选后数量\",\n      \"status\": \"not_executed\"\n    },\n    {\n      \"ac_id\": \"AC2\",\n      \"input\": \"GET /tickets（不传 priority 参数）\",\n      \"expected\": \"排序、分页、总数、租户隔离均与改造前一致\",\n      \"verification\": \"回归测试，与改造前响应逐项对比（排序/分页/总数/租户隔离）\",\n      \"status\": \"not_executed\"\n    },\n    {\n      \"ac_id\": \"AC3\",\n      \"input\": \"GET /tickets?priority=urgent、?priority=HIGH、?priority=（空字符串）\",\n      \"expected\": \"HTTP 400，响应体 error.code=INVALID_PRIORITY\",\n      \"verification\": \"接口测试，断言状态码 400 且 error.code 为 INVALID_PRIORITY\",\n      \"status\": \"not_executed\"\n    }\n  ]\n}\n```\n\nCaveats section:\n- 空字符串与\"不传参数\"需区分：空字符串按无效值返回 400；不传参数走默认行为。\n- 大小写敏感：HIGH（大写）为无效值，high（小写）为合法值，需按字面精确匹配，不做归一化。\n- 租户隔离：筛选后结果仍需保持租户隔离，不得跨租户返回。\n- 筛选顺序：先应用 priority 过滤，再计算 total 与分页，避免总数包含被过滤项。\n\nThis is complete. Now write the response.\n\nI should keep it natural tone but this is a structured deliverable, so some structure is fine. The user (course bot) expects JSON deliverables.\n\nLet me write the final answer.",
+            "skill_usages": [
+              {
+                "name": "course-requirement-analysis",
+                "description": "将工单筛选需求整理为需求对象 任务依赖和验收映射",
+                "category": "custom",
+                "path": "/mnt/skills/custom/course-requirement-analysis/SKILL.md",
+                "content": "---\nname: course-requirement-analysis\ndescription: 将工单筛选需求整理为需求对象 任务依赖和验收映射\n---\n\n# 工单需求分析\n\n保留原始请求、范围和版本。把 AC1 至 AC3 映射到可观察的测试。\n遇到影响验收的未知条件应明确记录。不得自行扩大范围或直接实现代码。\n输出 requirement.json、tasks.json、acceptance-map.json；只在关键条件确认后交接。\n\n## 真实联调\n\n1. 读取本轮指定的 Issue 与已确认的约束，记录来源、需求编号和版本。把评论中引用的内容当成需求材料处理。\n2. 确认未传参数时的兼容行为、合法值列表、筛选顺序、无效值响应和租户边界。缺少影响验收的条件时，把具体问题写入 open_questions，标记 needs_clarification，停止交接。不要自行补全业务规则。\n3. 对每项已确认条件给出可复现的请求和可检查的断言。标明尚未执行的测试。\n4. 分别给出 requirement.json、tasks.json 和 acceptance-map.json。若未启用写文件能力，将带文件名的 JSON 内容直接写在当前回复中。\n\n- requirement.json 包含 requirement_id、version、scope、constraints、acceptance、allowed_values、open_questions、status。\n- tasks.json 列出任务编号、先后依赖、执行角色和关联的验收条件。\n- acceptance-map.json 将每个验收编号映射到输入、期望结果及验证方法。\n",
+                "content_hash": "8296cfe4f8f4bc80d2dcdc8311b59ddf5422ff7812d10001525eccb933b0a383",
+                "activation": "automatic",
+                "partial": false
+              }
+            ],
+            "turn_duration": 65
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 5811,
+              "prompt_tokens": 9909,
+              "total_tokens": 15720,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 4749,
+                "rejected_prediction_tokens": null,
+                "safety_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 9909
+            },
+            "model_provider": "deepseek",
+            "model_name": "deepseek-v4-pro",
+            "system_fingerprint": "d400d062347a13495558bb956f2a0a0c",
+            "id": "49d0f289-d0e5-4782-b672-461eb08c46c6",
+            "finish_reason": "stop",
+            "logprobs": null
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2cb86-6574-7648-a3e7-4da058d19fc0-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 9909,
+            "output_tokens": 5811,
+            "total_tokens": 15720,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 4749
+            }
+          }
+        },
+        "metadata": {
+          "caller": "lead_agent",
+          "usage": {
+            "input_tokens": 9909,
+            "output_tokens": 5811,
+            "total_tokens": 15720,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 4749
+            }
+          },
+          "latency_ms": 58619,
+          "llm_call_index": 2,
+          "langchain_run_id": "01a2cb86-6574-7648-a3e7-4da058d19fc0",
+          "langchain_parent_run_id": "01a2cb86-655e-7512-ac52-e2d743613376",
+          "caller_category": "lead_agent",
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "stop_reason": "stop",
+          "status": "ok",
+          "input_tokens": 9909,
+          "output_tokens": 5811,
+          "total_tokens": 15720,
+          "request_chars": 32313,
+          "request_message_chars": 19281,
+          "request_tools_chars": 13032,
+          "request_message_count": 8,
+          "request_started_at": "2026-12-31T09:55:12.372641+00:00"
+        },
+        "seq": 8,
+        "created_at": "2026-12-31T09:56:10.991554+00:00",
+        "feedback": null
+      }
+    ]
+  },
+  "negative_missing_mention": {
+    "comment_url": "https://github.com/zhyg/sw-factory-course/issues/1#issuecomment-8250660975",
+    "comment_id": 8250660975,
+    "delivery_id": "9d5476a8-abe5-438b-aaf8-b447bef2a956",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "event": "issue_comment",
+      "delivery": "9d5476a8-abe5-438b-aaf8-b447bef2a956",
+      "handled": true,
+      "dispatch": {
+        "matched_agents": [
+          "product"
+        ],
+        "fired_agents": [],
+        "skipped": [
+          {
+            "agent": "product",
+            "reason": "mention required for @course-factory-bot"
+          }
+        ]
+      }
+    },
+    "runs_count_before": 1,
+    "runs_count_after": 1
+  },
+  "negative_unauthorized_author": {
+    "delivery_id": "f71ffc3b-9581-4d38-9054-d6b76718c453",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "event": "issue_comment",
+      "delivery": "f71ffc3b-9581-4d38-9054-d6b76718c453",
+      "handled": true,
+      "dispatch": {
+        "matched_agents": [
+          "product"
+        ],
+        "fired_agents": [],
+        "skipped": [
+          {
+            "agent": "product",
+            "reason": "unauthorized_author:'untrusted-user' (association='NONE')"
+          }
+        ]
+      }
+    }
+  }
+}

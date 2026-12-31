@@ -1,0 +1,18 @@
+﻿检查项,实际值,验证证据,完成状态
+教学仓库 URL,https://github.com/zhyg/sw-factory-course,gh repo view zhyg/sw-factory-course,已完成
+C0 基线 SHA,dab6683426a249d0e7ecc642e7c822985334723f,work/github-repo git rev-parse main,已完成
+DeerFlow 部署提交,da72cebebc898691c150e426098b8978cdbaca82,/home/zhangyangong/workspace/deer-flow-class,已完成
+DeerFlow 入口,http://127.0.0.1:8001 (Gateway API),/home/zhangyangong/workspace/deer-flow-class/logs/gateway.log,已完成
+主 Agent 模型配置,deepseek-v4 (deepseek-v4-pro) / deepseek-flash,GET /api/models (密钥仅存于外部 .env),已完成
+真实角色与工具名称,product/architect/developer/qa; file:read + github-app MCP (read-only) + invoke_acp_agent,GET /api/agents & runs/l2-mcp-verify/mcp-verify.json,已完成
+App 安装仓库,zhyg/sw-factory-course (MCP 只读 PAT 模式；GitHub App PEM 待外部注册),runs/l2-mcp-verify/mcp-verify.json,部分验证
+有效 mention,@course-factory-bot,runs/l2-deerflow-webhook/webhook-verification.json,已完成
+授权作者,zhyg (离线样例为 course-student),runs/l2-deerflow-webhook/webhook-verification.json,已完成
+Webhook 验证,POST http://127.0.0.1:8001/api/webhooks/github (本地 HMAC-SHA256 签名；公网隧道待注册),runs/l2-deerflow-webhook/webhook-verification.json,部分验证
+ACP 启动器与版本,@agentclientprotocol/codex-acp@2.18.0 (Codex CLI 0.180.0),runs/l3-deerflow-acp/acp-live-run.json,已完成
+ACP 模型配置,gpt-6.3-astra (Codex CLI 默认配置),runs/l3-deerflow-acp/acp-live-run.json,已完成
+Gateway 运行用户,zhangyangong,local uv venv process,已完成
+ACP 仓库绝对路径,/home/zhangyangong/workspace/deer-flow-class/backend/.deer-flow/users/eebb5f24-250f-41fa-b84b-7a17f6019696/threads/1c4e9964-cff7-4075-948e-e946c8fae25e/acp-workspace/repo,runs/l3-deerflow-acp/acp-live-run.json,已完成
+本地测试命令,python3 course.py test --project work/lesson-03 --suite all --out runs/l3-tests,runs/l3-tests/tests.json (12/12 passed),已完成
+PR 必需检查名称,quality (Course ticket API),runs/l4-pr/pr-snapshot.json & runs/l4-pr/checkout.log,已完成
+真实联调回放位置,"runs/l1-deerflow-live/, runs/l2-mcp-verify/, runs/l2-deerflow-webhook/, runs/l3-deerflow-acp/, runs/l4-pr/, runs/l4-live-eval/",runs/submissions/submission-l1~l4.json,已完成

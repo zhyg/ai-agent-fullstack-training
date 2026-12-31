@@ -1,0 +1,19 @@
+{
+  "exercise_id": "394362bf-24da-48b1-aecb-4237bd10059d",
+  "execution_mode": "offline_contract_check",
+  "observed_at": "2026-12-31T09:53:34.173903+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "handoff_id": "3d0c27fd-3d1a-4b65-8606-2ba06a2bad27",
+  "from_role": "product",
+  "to_role": "architect",
+  "requirement_id": "REQ-01",
+  "requirement_version": 1,
+  "artifact_refs": [
+    "/home/zhangyangong/workspace/ai-agent-fullstack-training/course_code/week07/7-3/course-kit/checkpoints/C1/requirement.json",
+    "/home/zhangyangong/workspace/ai-agent-fullstack-training/course_code/week07/7-3/course-kit/checkpoints/C1/tasks.json",
+    "/home/zhangyangong/workspace/ai-agent-fullstack-training/course_code/week07/7-3/course-kit/checkpoints/C1/acceptance-map.json"
+  ],
+  "status": "ready",
+  "errors": []
+}

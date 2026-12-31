@@ -1,0 +1,160 @@
+{
+  "port": 8765,
+  "passed": true,
+  "checks": [
+    {
+      "case": "AC1_no_param",
+      "path": "/tickets",
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "T-104",
+            "priority": "high",
+            "tenant_id": "acme",
+            "created_at": 4
+          },
+          {
+            "id": "T-103",
+            "priority": "medium",
+            "tenant_id": "acme",
+            "created_at": 3
+          },
+          {
+            "id": "T-102",
+            "priority": "high",
+            "tenant_id": "acme",
+            "created_at": 2
+          },
+          {
+            "id": "T-101",
+            "priority": "low",
+            "tenant_id": "acme",
+            "created_at": 1
+          }
+        ],
+        "total": 4,
+        "page": 1,
+        "page_size": 20
+      }
+    },
+    {
+      "case": "AC2_high",
+      "path": "/tickets?priority=high",
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "T-104",
+            "priority": "high",
+            "tenant_id": "acme",
+            "created_at": 4
+          },
+          {
+            "id": "T-102",
+            "priority": "high",
+            "tenant_id": "acme",
+            "created_at": 2
+          }
+        ],
+        "total": 2,
+        "page": 1,
+        "page_size": 20
+      }
+    },
+    {
+      "case": "AC2_cross_page_p1",
+      "path": "/tickets?priority=high&page=1&page_size=1",
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "T-104",
+            "priority": "high",
+            "tenant_id": "acme",
+            "created_at": 4
+          }
+        ],
+        "total": 2,
+        "page": 1,
+        "page_size": 1
+      }
+    },
+    {
+      "case": "AC2_cross_page_p2",
+      "path": "/tickets?priority=high&page=2&page_size=1",
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "T-102",
+            "priority": "high",
+            "tenant_id": "acme",
+            "created_at": 2
+          }
+        ],
+        "total": 2,
+        "page": 2,
+        "page_size": 1
+      }
+    },
+    {
+      "case": "AC2_tenant_other",
+      "path": "/tickets?priority=high",
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "T-201",
+            "priority": "high",
+            "tenant_id": "other",
+            "created_at": 5
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "page_size": 20
+      }
+    },
+    {
+      "case": "AC3_empty",
+      "path": "/tickets?priority=",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_PRIORITY"
+        }
+      }
+    },
+    {
+      "case": "AC3_urgent",
+      "path": "/tickets?priority=urgent",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_PRIORITY"
+        }
+      }
+    },
+    {
+      "case": "AC3_HIGH",
+      "path": "/tickets?priority=HIGH",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_PRIORITY"
+        }
+      }
+    },
+    {
+      "case": "AC3_other",
+      "path": "/tickets?priority=other",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_PRIORITY"
+        }
+      }
+    }
+  ]
+}

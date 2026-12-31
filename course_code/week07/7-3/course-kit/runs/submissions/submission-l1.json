@@ -1,0 +1,53 @@
+{
+  "student_id": "zhyg",
+  "lesson": "lesson-01",
+  "minutes_used": 30,
+  "execution_mode": "offline_rule_replay+live",
+  "input_refs": [
+    "fixtures/cases/complete.json",
+    "fixtures/cases/missing.json",
+    "fixtures/cases/change.json",
+    "skills/requirements/SKILL.md"
+  ],
+  "artifact_refs": [
+    "runs/submissions/l1-skill.diff",
+    "runs/l1-complete/requirement.json",
+    "runs/l1-complete/tasks.json",
+    "runs/l1-complete/acceptance-map.json",
+    "runs/l1-missing/requirement.json",
+    "runs/l1-missing/tasks.json",
+    "runs/l1-missing/acceptance-map.json",
+    "runs/l1-change/requirement.json",
+    "runs/l1-change/tasks.json",
+    "runs/l1-change/acceptance-map.json",
+    "runs/l1-deerflow-live/live-clarification.json"
+  ],
+  "criteria_results": [
+    {
+      "criterion": "L1-SKILL-EDIT",
+      "passed": true,
+      "evidence": "runs/submissions/l1-skill.diff (ask_when_missing=true + 正文写入“关键条件未确认时记录问题，不进入实现”)"
+    },
+    {
+      "criterion": "L1-COMPLETE",
+      "passed": true,
+      "evidence": "runs/l1-complete check-plan passed=true, status=ready, version=1, allowed_values=[low,medium,high]"
+    },
+    {
+      "criterion": "L1-MISSING",
+      "passed": true,
+      "evidence": "runs/l1-missing check-plan passed=true, status=needs_clarification, open_questions=['请确认 priority 合法值']"
+    },
+    {
+      "criterion": "L1-CHANGE",
+      "passed": true,
+      "evidence": "runs/l1-change check-plan passed=true, status=ready, version=2, allowed_values=[low,medium,high,urgent] (独立保存，不污染后续基线)"
+    },
+    {
+      "criterion": "L1-LIVE-MULTI-TURN",
+      "passed": true,
+      "evidence": "DeerFlow thread=15cfde4b-0c09-4fd2-871c-0de2d10def7f, runs=['f2d1f2e5-aa4b-49d2-9c63-22cc319ec344', '4a7640c5-743a-4acf-8da1-981c1fd2da7f'], total_tokens=39394"
+    }
+  ],
+  "open_items": []
+}

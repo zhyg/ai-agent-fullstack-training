@@ -1,0 +1,55 @@
+{
+  "student_id": "zhyg",
+  "lesson": "lesson-04",
+  "minutes_used": 30,
+  "execution_mode": "live+offline_comparison",
+  "input_refs": [
+    "work/lesson-03/app/tickets.py",
+    "fixtures/review-sample.json",
+    "fixtures/review-input.py.txt",
+    "skills/review-v1/SKILL.md",
+    "skills/review-v2/SKILL.md"
+  ],
+  "artifact_refs": [
+    "runs/l4-pr/pr-snapshot.json",
+    "runs/l4-pr/checkout.log",
+    "runs/l4-pr-ref/pr-snapshot.json",
+    "runs/submissions/l4-PR_BODY.txt",
+    "runs/submissions/l4-delivery.json",
+    "runs/l4-v1/evaluation.json",
+    "runs/l4-v2/evaluation.json",
+    "runs/l4-compare/comparison.json",
+    "runs/l4-live-eval/live-evaluation.json",
+    "runs/l4-live-eval/v1-output.txt",
+    "runs/l4-live-eval/v2-output.txt",
+    "runs/submissions/l4-evaluation-notes.md"
+  ],
+  "criteria_results": [
+    {
+      "criterion": "L4-COLLECT-PR",
+      "passed": true,
+      "evidence": "runs/l4-pr/pr-snapshot.json (zhyg/sw-factory-course#2, head=4236e3cd12d0bc88420a0a4b1710454d627e3edd) + runs/l4-pr-ref/pr-snapshot.json (WillemJiang/sw-factory#2)"
+    },
+    {
+      "criterion": "L4-CHECKOUT-SHA-VERIFIED",
+      "passed": true,
+      "evidence": "runs/l4-pr/checkout.log confirmed pull/2/merge tested_sha=48c49fc223733f218bb689b7ed28c020ff3ecff0 (merge_result_verified), 12/12 tests OK"
+    },
+    {
+      "criterion": "L4-VALIDATE-DELIVERY",
+      "passed": true,
+      "evidence": "templates/delivery.json -> record_complete=true,delivery_passed=false; runs/submissions/l4-delivery.json -> record_complete=true,delivery_passed=true"
+    },
+    {
+      "criterion": "L4-SKILL-COMPARE",
+      "passed": true,
+      "evidence": "runs/l4-compare/comparison.json: comparable=true, v1_missed=true, v2_missed=false, changed_rules=['require_negative_assertion']"
+    },
+    {
+      "criterion": "L4-LIVE-EVAL",
+      "passed": true,
+      "evidence": "runs/l4-live-eval/live-evaluation.json (honest V1 vs V2 live architect comparison on clean threads)"
+    }
+  ],
+  "open_items": []
+}

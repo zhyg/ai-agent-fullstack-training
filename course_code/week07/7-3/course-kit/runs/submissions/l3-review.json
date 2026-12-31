@@ -1,0 +1,22 @@
+[
+  {
+    "finding_id": "R1",
+    "file": "work/lesson-03/app/tickets.py",
+    "line": 9,
+    "ac": "AC3",
+    "severity": "low",
+    "reason": "priority 校验放在 pagination 校验之前：若同一请求同时传入非法 priority 与非法 page/page_size，将优先返回 INVALID_PRIORITY；经核对 REQ-01 AC1-AC3 原文与 12 项测试集，未要求非法组合时 pagination 优先，非阻断项。",
+    "disposition": "accepted_non_blocking",
+    "evidence_ref": "runs/l3-architect-review/architect-review.json"
+  },
+  {
+    "finding_id": "R2",
+    "file": "work/lesson-03/app/tickets.py",
+    "line": 10,
+    "ac": "AC1,AC2,AC3",
+    "severity": "info",
+    "reason": "已独立复核 diff（+6/-1）：仅修改 app/tickets.py；通过 'priority' in params 区分未传参与空字符串 ''；合法值严格限定为 ('low','medium','high')；先按租户和 priority 筛选再计算 total 与分页；未修改 tests/ 或 fixtures/；12 项单元测试与 9 项 8765 端口 HTTP 实测全部通过。",
+    "disposition": "verified",
+    "evidence_ref": "runs/l3-tests/tests.json"
+  }
+]

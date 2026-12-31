@@ -1,0 +1,33 @@
+{
+  "requirement_id": "REQ-01",
+  "task_id": "T6",
+  "execution_mode": "live",
+  "run_id": "a187bafa-a59d-47f3-b897-0d6815c95dd8",
+  "base_sha": "dab6683426a249d0e7ecc642e7c822985334723f",
+  "commit_sha": "4236e3cd12d0bc88420a0a4b1710454d627e3edd",
+  "source_digest": "2ab40a58bbcfa9ab24dbb3eb7c95f242389c62a803d63e0e25c4f2610fce1155",
+  "pr_url": "https://github.com/zhyg/sw-factory-course/pull/2",
+  "pr_head_sha": "4236e3cd12d0bc88420a0a4b1710454d627e3edd",
+  "observed_pr_head_sha": "4236e3cd12d0bc88420a0a4b1710454d627e3edd",
+  "tested_sha": "48c49fc223733f218bb689b7ed28c020ff3ecff0",
+  "tested_sha_relation": "merge_result_verified",
+  "checkout_log_ref": "runs/l4-pr/checkout.log",
+  "ci_status": "completed",
+  "ci_conclusion": "success",
+  "required_checks": [
+    "quality"
+  ],
+  "checks": [
+    {
+      "name": "quality",
+      "pr_head_sha": "4236e3cd12d0bc88420a0a4b1710454d627e3edd",
+      "tested_sha": "48c49fc223733f218bb689b7ed28c020ff3ecff0",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "review_ref": "runs/submissions/l3-review.json",
+  "local_test_ref": "runs/l3-tests/tests.json",
+  "observed_at": "2026-12-31T10:02:13.655598+00:00",
+  "open_items": []
+}

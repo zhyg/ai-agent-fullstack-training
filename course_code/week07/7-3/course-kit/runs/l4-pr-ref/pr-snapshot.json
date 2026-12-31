@@ -1,0 +1,47 @@
+{
+  "exercise_id": "756b3ded-76a3-4ff0-a9e4-3c36a3dc3d1d",
+  "execution_mode": "live_read_only_github",
+  "observed_at": "2026-12-31T09:59:08.181695+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "command": [
+    "gh",
+    "pr",
+    "view",
+    "2",
+    "--repo",
+    "WillemJiang/sw-factory",
+    "--json",
+    "number,url,headRefOid,state,statusCheckRollup"
+  ],
+  "pr": {
+    "headRefOid": "3231d93f115d53128dd032fd9786ce82c9c6cdb4",
+    "number": 2,
+    "state": "OPEN",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-15T14:59:05Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/WillemJiang/sw-factory/actions/runs/49569759457/job/152631783181",
+        "name": "quality",
+        "startedAt": "2026-12-15T14:59:01Z",
+        "status": "COMPLETED",
+        "workflowName": "Course ticket API"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-15T14:57:08Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/WillemJiang/sw-factory/actions/runs/49569345021/job/152630286652",
+        "name": "quality",
+        "startedAt": "2026-12-15T14:57:04Z",
+        "status": "COMPLETED",
+        "workflowName": "Course ticket API"
+      }
+    ],
+    "url": "https://github.com/WillemJiang/sw-factory/pull/2"
+  },
+  "tested_sha": null,
+  "note": "实际测试 SHA 需从 checkout 日志核对；不会自动判定交付通过"
+}

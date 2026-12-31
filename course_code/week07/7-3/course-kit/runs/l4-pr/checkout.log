@@ -1,0 +1,163 @@
+quality	Set up job	﻿2026-12-31T10:01:52.8731662Z Current runner version: '2.338.2'
+quality	Set up job	2026-12-31T10:01:52.8754157Z ##[group]Runner Image Provisioner
+quality	Set up job	2026-12-31T10:01:52.8754977Z Hosted Compute Agent
+quality	Set up job	2026-12-31T10:01:52.8755478Z Version: 20261207.648
+quality	Set up job	2026-12-31T10:01:52.8755993Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+quality	Set up job	2026-12-31T10:01:52.8756622Z Build Date: 2026-12-07T12:11:09Z
+quality	Set up job	2026-12-31T10:01:52.8757174Z Worker ID: {7d8dc805-c83e-450f-b2eb-03d9d7365f27}
+quality	Set up job	2026-12-31T10:01:52.8757740Z Region: westcentralus
+quality	Set up job	2026-12-31T10:01:52.8758295Z Cloud: Azure
+quality	Set up job	2026-12-31T10:01:52.8758739Z ##[endgroup]
+quality	Set up job	2026-12-31T10:01:52.8759871Z ##[group]Operating System
+quality	Set up job	2026-12-31T10:01:52.8760386Z Ubuntu
+quality	Set up job	2026-12-31T10:01:52.8760866Z 26.04.1
+quality	Set up job	2026-12-31T10:01:52.8761334Z LTS
+quality	Set up job	2026-12-31T10:01:52.8762014Z ##[endgroup]
+quality	Set up job	2026-12-31T10:01:52.8762498Z ##[group]Runner Image
+quality	Set up job	2026-12-31T10:01:52.8763005Z Image: ubuntu-26.04
+quality	Set up job	2026-12-31T10:01:52.8763493Z Version: 20261214.36.1
+quality	Set up job	2026-12-31T10:01:52.8764360Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+quality	Set up job	2026-12-31T10:01:52.8765778Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+quality	Set up job	2026-12-31T10:01:52.8766555Z ##[endgroup]
+quality	Set up job	2026-12-31T10:01:52.8767516Z ##[group]GITHUB_TOKEN Permissions
+quality	Set up job	2026-12-31T10:01:52.8769046Z Contents: read
+quality	Set up job	2026-12-31T10:01:52.8769550Z Metadata: read
+quality	Set up job	2026-12-31T10:01:52.8770093Z ##[endgroup]
+quality	Set up job	2026-12-31T10:01:52.8772387Z Secret source: Actions
+quality	Set up job	2026-12-31T10:01:52.8773286Z Cache mode: write
+quality	Set up job	2026-12-31T10:01:52.8774005Z Prepare workflow directory
+quality	Set up job	2026-12-31T10:01:52.9081702Z Prepare all required actions
+quality	Set up job	2026-12-31T10:01:52.9136742Z Getting action download info
+quality	Set up job	2026-12-31T10:01:53.2678892Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+quality	Set up job	2026-12-31T10:01:53.6685482Z Complete job name: quality
+quality	Run actions/checkout@v4	﻿2026-12-31T10:01:53.7464030Z ##[group]Run actions/checkout@v4
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7464791Z with:
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7465320Z   repository: zhyg/sw-factory-course
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7468912Z   token: ***
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7469303Z   ssh-strict: true
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7469719Z   ssh-user: git
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7470130Z   persist-credentials: true
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7470570Z   clean: true
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7470976Z   sparse-checkout-cone-mode: true
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7471574Z   fetch-depth: 1
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7471965Z   fetch-tags: false
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7472368Z   show-progress: true
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7472793Z   lfs: false
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7473185Z   submodules: false
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7473587Z   set-safe-directory: true
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7474066Z   allow-unsafe-pr-checkout: false
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.7474714Z ##[endgroup]
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.8360687Z Syncing repository: zhyg/sw-factory-course
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.8362874Z ##[group]Getting Git version info
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.8363635Z Working directory is '/home/runner/work/sw-factory-course/sw-factory-course'
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9338443Z [command]/usr/bin/git version
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9375981Z git version 2.56.1
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9391731Z ##[endgroup]
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9405131Z Temporarily overriding HOME='/home/runner/work/_temp/32ef3426-aa9a-4c6a-b792-f3b68db64997' before making global git config changes
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9407158Z Adding repository directory to the temporary git global config as a safe directory
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9409908Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sw-factory-course/sw-factory-course
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9486598Z Deleting the contents of '/home/runner/work/sw-factory-course/sw-factory-course'
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9488368Z ##[group]Initializing the repository
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9490433Z [command]/usr/bin/git init /home/runner/work/sw-factory-course/sw-factory-course
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9601880Z hint: Using 'master' as the name for the initial branch. This default branch name
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9602971Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9603800Z hint: to use in all of your new repositories, which will suppress this warning,
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9604716Z hint: call:
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9605083Z hint:
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9605556Z hint: 	git config --global init.defaultBranch <name>
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9606102Z hint:
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9606612Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9607408Z hint: 'development'. The just-created branch can be renamed via this command:
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9608045Z hint:
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9608417Z hint: 	git branch -m <name>
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9608840Z hint:
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9609397Z hint: Disable this message with "git config set advice.defaultBranchName false"
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9611703Z Initialized empty Git repository in /home/runner/work/sw-factory-course/sw-factory-course/.git/
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9622201Z [command]/usr/bin/git remote add origin https://github.com/zhyg/sw-factory-course
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9670793Z ##[endgroup]
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9671729Z ##[group]Disabling automatic garbage collection
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9673917Z [command]/usr/bin/git config --local gc.auto 0
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9702013Z ##[endgroup]
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9702688Z ##[group]Setting up auth
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9706971Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quality	Run actions/checkout@v4	2026-12-31T10:01:53.9735225Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.0110935Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.0141030Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.0378254Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.0408515Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.0645177Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.0680147Z ##[endgroup]
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.0681336Z ##[group]Fetching the repository
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.0688603Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +48c49fc223733f218bb689b7ed28c020ff3ecff0:refs/remotes/pull/2/merge
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3835850Z From https://github.com/zhyg/sw-factory-course
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3837843Z  * [new ref]         48c49fc223733f218bb689b7ed28c020ff3ecff0 -> pull/2/merge
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3841594Z ##[endgroup]
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3842920Z ##[group]Determining the checkout info
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3844432Z ##[endgroup]
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3846777Z [command]/usr/bin/git sparse-checkout disable
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3902634Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3929713Z ##[group]Checking out the ref
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3932520Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3984150Z Note: switching to 'refs/remotes/pull/2/merge'.
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3984784Z 
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3985371Z You are in 'detached HEAD' state. You can look around, make experimental
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3986733Z changes and commit them, and you can discard any commits you make in this
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3988054Z state without impacting any branches by switching back to a branch.
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3988809Z 
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3989337Z If you want to create a new branch to retain commits you create, you may
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3991127Z do so (now or later) by using -c with the switch command. Example:
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3992401Z 
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3992934Z   git switch -c <new-branch-name>
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3993668Z 
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3994158Z Or undo this operation with:
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3995256Z 
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3995796Z   git switch -
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3996590Z 
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3997656Z Turn off this advice by setting config variable advice.detachedHead to false
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.3999051Z 
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.4000606Z HEAD is now at 48c49fc Merge 4236e3cd12d0bc88420a0a4b1710454d627e3edd into dab6683426a249d0e7ecc642e7c822985334723f
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.4005452Z ##[endgroup]
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.4034084Z [command]/usr/bin/git log -1 --format=%H
+quality	Run actions/checkout@v4	2026-12-31T10:01:54.4055607Z 48c49fc223733f218bb689b7ed28c020ff3ecff0
+quality	Record checked-out version	﻿2026-12-31T10:01:54.4287144Z ##[group]Run git rev-parse HEAD
+quality	Record checked-out version	2026-12-31T10:01:54.4288316Z ^[[36;1mgit rev-parse HEAD^[[0m
+quality	Record checked-out version	2026-12-31T10:01:54.4326090Z shell: /usr/bin/bash -e {0}
+quality	Record checked-out version	2026-12-31T10:01:54.4327063Z ##[endgroup]
+quality	Record checked-out version	2026-12-31T10:01:54.4417853Z 48c49fc223733f218bb689b7ed28c020ff3ecff0
+quality	Baseline and acceptance	﻿2026-12-31T10:01:54.4489442Z ##[group]Run python3 -m unittest discover -s tests -v
+quality	Baseline and acceptance	2026-12-31T10:01:54.4490756Z ^[[36;1mpython3 -m unittest discover -s tests -v^[[0m
+quality	Baseline and acceptance	2026-12-31T10:01:54.4524739Z shell: /usr/bin/bash -e {0}
+quality	Baseline and acceptance	2026-12-31T10:01:54.4525636Z ##[endgroup]
+quality	Baseline and acceptance	2026-12-31T10:01:54.5349501Z test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5353533Z test_ac2_high_has_targets_and_excludes_others (test_acceptance.AcceptanceTests.test_ac2_high_has_targets_and_excludes_others) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5357206Z test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5359571Z test_filter_before_page (test_acceptance.AcceptanceTests.test_filter_before_page) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5362162Z test_filter_keeps_tenant_boundary (test_acceptance.AcceptanceTests.test_filter_keeps_tenant_boundary) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5364871Z test_no_parameter_preserves_contract (test_acceptance.AcceptanceTests.test_no_parameter_preserves_contract) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5367361Z test_invalid_pagination (test_baseline.BaselineTests.test_invalid_pagination) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5369300Z test_page_beyond_end (test_baseline.BaselineTests.test_page_beyond_end) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5371021Z test_pagination (test_baseline.BaselineTests.test_pagination) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5372922Z test_tenant_isolation (test_baseline.BaselineTests.test_tenant_isolation) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5375003Z test_unchanged_order_and_total (test_baseline.BaselineTests.test_unchanged_order_and_total) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5377198Z test_unknown_tenant_empty (test_baseline.BaselineTests.test_unknown_tenant_empty) ... ok
+quality	Baseline and acceptance	2026-12-31T10:01:54.5378403Z 
+quality	Baseline and acceptance	2026-12-31T10:01:54.5378923Z ----------------------------------------------------------------------
+quality	Baseline and acceptance	2026-12-31T10:01:54.5380139Z Ran 12 tests in 0.001s
+quality	Baseline and acceptance	2026-12-31T10:01:54.5380617Z 
+quality	Baseline and acceptance	2026-12-31T10:01:54.5380938Z OK
+quality	Post Run actions/checkout@v4	﻿2026-12-31T10:01:54.6294077Z Post job cleanup.
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.6994550Z [command]/usr/bin/git version
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.7028842Z git version 2.56.1
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.7059766Z Temporarily overriding HOME='/home/runner/work/_temp/ae9db527-4d16-4188-99db-d7f340a9e849' before making global git config changes
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.7066287Z Adding repository directory to the temporary git global config as a safe directory
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.7069599Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sw-factory-course/sw-factory-course
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.7701953Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.7741128Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.8017351Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.8043093Z http.https://github.com/.extraheader
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.8054001Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.8106759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.8344661Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quality	Post Run actions/checkout@v4	2026-12-31T10:01:54.8375622Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quality	Complete job	﻿2026-12-31T10:01:54.8747501Z Cleaning up orphan processes
+quality	Complete job	2026-12-31T10:01:54.9251086Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

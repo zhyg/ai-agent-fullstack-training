@@ -1,0 +1,14 @@
+I've reviewed the fixed test snippet against REQ-01 AC2. Here's my assessment.
+
+**发现 1 个问题**
+
+- **文件**: `fixtures/review-input.py.txt`
+- **行号**: 第 6 行（`assert any(item["priority"] == "high" ...)`，即 `assert any` 断言）
+- **原因**: 该测试只做了正向断言（存在 `priority == "high"` 的记录），缺少**非目标记录排除**的负向断言。AC2 的验收标准是「返回匹配记录 **且排除非目标记录**」，而 `assert any(...)` 只能证明「至少匹配到一条 high 记录」，无法证明「非 high 的记录被排除」。因此一个未实现过滤逻辑、直接把全量 tickets 返回的实现同样能通过此测试（`result["items"]` 里混入了 low/medium 记录也不会被察觉）。
+- **AC 编号**: REQ-01 AC2
+
+**补充建议**（并非规则强制要求，供参考）：建议增加负向断言，例如 `assert all(item["priority"] == "high" for item in result["items"])`，以验证结果中**所有**返回记录都符合 high 条件，从而真正覆盖「排除非目标记录」这一验收点。
+
+---
+
+需要说明的是，我的审查输入目前只有这段**测试代码片段明文**，未附带对应的 `requirement.json`/`tasks.json`（AC2 的确切表述）、实际实现 diff 以及测试执行证据。上述结论是基于 AC2 描述中「排除非目标记录」的标准语义、以及对代码片段本身的静态阅读得出的；如你能提供实际的 diff 与 AC2 原文，我可进一步核对是否还有其它遗漏点（例如 `status` 校验、空结果、tenant 隔离等边界）。
